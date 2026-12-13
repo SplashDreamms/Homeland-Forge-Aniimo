@@ -13,6 +13,7 @@ import {
   selectBestFoodEnergyRecipe,
 } from './foodEnergyPlanner';
 import type { FacilityRecord, ItemRecord, RecipeRecord } from '../db/types';
+import type { ObjectiveId } from '../i18n/translations';
 import { buildMachineStagePlanInput } from './machinePlanner';
 import { MAX_ANIIMO_LEVEL } from './models';
 import {
@@ -200,6 +201,7 @@ let activeBgWarmSig: string | null = null;
 
 export async function preSolveEvolutionAndMachines(params: {
   motorhomeLevel: number;
+  objective?: ObjectiveId;
   catalog: CatalogAdaptResult;
   dbItems?: ItemRecord[];
   dbRecipes?: RecipeRecord[];
@@ -207,18 +209,33 @@ export async function preSolveEvolutionAndMachines(params: {
   onProgress?: (progress: PreSolveProgress) => void;
   isCancelled?: () => boolean;
 }): Promise<{ fromLevel: number; toLevel: number }> {
-  const { motorhomeLevel, catalog, dbItems, dbRecipes, dbFacilities, onProgress, isCancelled } =
-    params;
+  const {
+    motorhomeLevel,
+    objective = 'upgrade_motorhome',
+    catalog,
+    dbItems,
+    dbRecipes,
+    dbFacilities,
+    onProgress,
+    isCancelled,
+  } = params;
+  const isProfitMode = objective === 'accumulate_money';
   const catalogFingerprint = computeCatalogFingerprint(catalog);
 
   const savedShared = loadSharedLevels();
-  const rawFrom = Math.max(1, Math.min(MAX_HOME_LEVEL - 1, Math.round(motorhomeLevel)));
-  const rawTo =
-    savedShared && savedShared.currentLevel === rawFrom
+  const maxFrom = isProfitMode ? MAX_HOME_LEVEL : MAX_HOME_LEVEL - 1;
+  const rawFrom = Math.max(1, Math.min(maxFrom, Math.round(motorhomeLevel)));
+  const rawTo = isProfitMode
+    ? rawFrom + 1
+    : savedShared && savedShared.currentLevel === rawFrom
       ? Math.max(rawFrom + 1, Math.min(MAX_HOME_LEVEL, Math.round(savedShared.desiredLevel)))
       : Math.min(MAX_HOME_LEVEL, rawFrom + 1);
-  const { fromLevel, toLevel } = clampEvolutionLevels(rawFrom, rawTo);
-  saveSharedLevels(fromLevel, toLevel);
+  const { fromLevel, toLevel } = clampEvolutionLevels(rawFrom, rawTo, objective);
+  const savedDesiredToKeep =
+    isProfitMode && savedShared && savedShared.currentLevel === fromLevel
+      ? Math.max(fromLevel, Math.min(MAX_HOME_LEVEL, Math.round(savedShared.desiredLevel)))
+      : Math.min(MAX_HOME_LEVEL, toLevel);
+  saveSharedLevels(fromLevel, savedDesiredToKeep);
 
   const purchasedRecipes = loadPurchasedRecipes();
   const excludedRecipes = getExcludedSpecialRecipeIds(purchasedRecipes);
@@ -250,8 +267,8 @@ export async function preSolveEvolutionAndMachines(params: {
   const maxAniimoLevel = machSaved?.maxAniimoLevel ?? MAX_ANIIMO_LEVEL;
   const includePersonalityBonus = machSaved?.includePersonalityBonus ?? true;
   const seasonEnabled =
-    (eventPrefs.enabled || Boolean(machSaved?.seasonEnabled)) &&
-    toLevel > EVENT_MIN_HOME_LEVEL;
+    eventPrefs.enabled &&
+    (isProfitMode ? fromLevel >= EVENT_MIN_HOME_LEVEL : toLevel > EVENT_MIN_HOME_LEVEL);
   const seasonCurrencyPerDay = eventPrefs.dailyBudget;
   const seasonPlotLimits = getEventPlotLimits(eventPrefs);
   const machineOverrides = machSaved?.machineOverrides ?? {};
@@ -260,7 +277,7 @@ export async function preSolveEvolutionAndMachines(params: {
     dbItems && dbRecipes
       ? resolveAutoStarWishRequiredItems({
           homeLevel: fromLevel,
-          desiredHomeLevel: toLevel,
+          desiredHomeLevel: isProfitMode ? fromLevel : toLevel,
           catalog,
           dbItems,
           dbRecipes,
@@ -276,9 +293,9 @@ export async function preSolveEvolutionAndMachines(params: {
       ? getForcedItemIdsSignature(forcedItemIds)
       : getForcedItemPrefsSignature(forcedItemPrefs);
 
-  const evoOwnedStock = evoSaved?.ownedStock ?? {};
-  const ownedStockSig = getOwnedStockSignature(evoOwnedStock);
-  const initialEvoStock = ownedStockToArray(evoOwnedStock);
+  const evoOwnedStock = isProfitMode ? {} : (evoSaved?.ownedStock ?? {});
+  const ownedStockSig = isProfitMode ? '0' : getOwnedStockSignature(evoOwnedStock);
+  const initialEvoStock = isProfitMode ? [] : ownedStockToArray(evoOwnedStock);
 
   const foodEnergyPrefs = loadFoodEnergyPrefs();
   const foodEnergySelection = foodEnergyPrefs.enabled
@@ -301,6 +318,7 @@ export async function preSolveEvolutionAndMachines(params: {
   const evoSig = buildEvolutionPlanSignature({
     fromLevel,
     toLevel,
+    objective,
     farmlandCountOverride,
     woodlandCountOverride,
     mineCountOverride,
@@ -318,6 +336,7 @@ export async function preSolveEvolutionAndMachines(params: {
   const machSig = buildMachinePlanSignature({
     fromLevel,
     toLevel,
+    objective,
     maxAniimoLevel,
     includePersonalityBonus,
     seasonEnabled,
@@ -340,6 +359,7 @@ export async function preSolveEvolutionAndMachines(params: {
     buildSynergyStageSignature({
       atLevel: lvl,
       targetNextLevel: lvl + 1,
+      objective,
       maxAniimoLevel,
       includePersonalityBonus,
       seasonEnabled,
@@ -371,6 +391,7 @@ export async function preSolveEvolutionAndMachines(params: {
     buildEvolutionStageInput({
       atLevel: lvl,
       targetNextLevel: lvl + 1,
+      objective,
       stock,
       farmlandCountOverride,
       woodlandCountOverride,
@@ -391,6 +412,7 @@ export async function preSolveEvolutionAndMachines(params: {
     buildMachineStagePlanInput({
       atLevel: lvl,
       targetNextLevel: lvl + 1,
+      objective,
       stock,
       maxAniimoLevel,
       includePersonalityBonus,

@@ -21,10 +21,10 @@ export const ACTIVE_EVENT_START_DATE = '2026-12-10';
 export const ACTIVE_EVENT_END_DATE = '2027-01-20';
 
 export const ACTIVE_EVENT_ITEM_ICONS = {
-  ice_pine: '/assets/icons/ic_18a4acbb83a24d.webp',
-  little_ginger: '/assets/icons/ic_9dfceaf7723ba3.webp',
+  ice_pine: './assets/icons/ic_18a4acbb83a24d.webp',
+  little_ginger: './assets/icons/ic_9dfceaf7723ba3.webp',
   frutas_sino_de_gelo:
-    '/assets/icons/ic_8830ea3ae30c2f.webp',
+    './assets/icons/ic_8830ea3ae30c2f.webp',
 } as const;
 
 export const ACTIVE_EVENT_CURRENCY_ICON_URL = ACTIVE_EVENT_ITEM_ICONS.frutas_sino_de_gelo;

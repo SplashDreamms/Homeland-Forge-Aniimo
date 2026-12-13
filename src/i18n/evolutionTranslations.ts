@@ -118,6 +118,31 @@ export interface EvolutionTranslationBundle {
     environmentNote: (env: string, speedPct: number) => string;
     moreProducts: (n: number) => string;
   };
+  profitMode: {
+    headerTitle: string;
+    headerSubtitle: string;
+    objectiveTemplate: (level: number) => string;
+    heading: string;
+    cards: {
+      profitPerHour: string;
+      perHourUnit: string;
+      profit24h: string;
+      coins24hUnit: string;
+      topSource: string;
+      noProfitStream: string;
+      shareFormat: (pct: number, ratePerHour: string) => string;
+      goalTime: string;
+      goalInputLabel: string;
+      shortestTimeBadge: string;
+    };
+    farmlandsGoalCol: string;
+    woodlandsQtyPerCycleCol: string;
+    woodlandsTotalGoalCol: string;
+    minesQtyPerCycleCol: string;
+    minesTotalGoalCol: string;
+    calculatingStage: (level: number) => string;
+    stageLabel: (level: number) => string;
+  };
   purchasedPrompt: PurchasedRecipesTranslationBundle;
 }
 
@@ -782,6 +807,33 @@ export const EVOLUTION_TRANSLATIONS: Record<LanguageCode, EvolutionTranslationBu
       environmentNote: (env, speedPct) => `Cultivado sem ${env} (${speedPct}% da velocidade).`,
       moreProducts: (n) => `+${n} ${n === 1 ? 'outro produto' : 'outros produtos'}`,
     },
+    profitMode: {
+      headerTitle: 'ROTA DE LUCRO',
+      headerSubtitle:
+        'Maximize seu ganho de Moedas do Lar por hora com as melhores plantações, extrações e receitas do seu nível atual.',
+      objectiveTemplate: (level) =>
+        `Acumular o máximo de Moedas do Lar no menor tempo possível (Motorhome Nv. ${level}).`,
+      heading: 'Resumo de Lucro',
+      cards: {
+        profitPerHour: 'LUCRO / HORA',
+        perHourUnit: 'Moedas / Hora',
+        profit24h: 'LUCRO EM 24 HORAS',
+        coins24hUnit: 'Moedas em 24h',
+        topSource: 'MAIOR FONTE DE LUCRO',
+        noProfitStream: 'Nenhuma fonte ativa',
+        shareFormat: (pct, ratePerHour) => `${pct.toFixed(0)}% · ${ratePerHour}/h`,
+        goalTime: 'TEMPO P/ META DE MOEDAS',
+        goalInputLabel: 'Meta',
+        shortestTimeBadge: 'Menor tempo',
+      },
+      farmlandsGoalCol: 'Total p/ Meta',
+      woodlandsQtyPerCycleCol: 'Qtd. / Ciclo',
+      woodlandsTotalGoalCol: 'Total p/ Meta',
+      minesQtyPerCycleCol: 'Qtd. / Ciclo',
+      minesTotalGoalCol: 'Total p/ Meta',
+      calculatingStage: (level) => `Otimizando lucro máximo (Nível ${level})...`,
+      stageLabel: (level) => `Motorhome Nv. ${level}`,
+    },
     purchasedPrompt: PURCHASED_RECIPES_TRANSLATIONS['pt-BR'],
   },
   en: {
@@ -913,6 +965,33 @@ export const EVOLUTION_TRANSLATIONS: Record<LanguageCode, EvolutionTranslationBu
       forUpgradeLabel: 'Reserved directly for the Motor Home upgrade requirements.',
       environmentNote: (env, speedPct) => `Grown without ${env} (${speedPct}% speed).`,
       moreProducts: (n) => `+${n} more ${n === 1 ? 'product' : 'products'}`,
+    },
+    profitMode: {
+      headerTitle: 'PROFIT ROUTE',
+      headerSubtitle:
+        'Maximize your Home Coins earned per hour using the best crops, extractions, and recipes unlocked at your current level.',
+      objectiveTemplate: (level) =>
+        `Accumulate as many Home Coins as fast as possible (Motor Home Lv. ${level}).`,
+      heading: 'Profit Overview',
+      cards: {
+        profitPerHour: 'PROFIT / HOUR',
+        perHourUnit: 'Coins / Hour',
+        profit24h: '24-HOUR PROFIT',
+        coins24hUnit: 'Coins in 24h',
+        topSource: 'TOP PROFIT SOURCE',
+        noProfitStream: 'No active stream',
+        shareFormat: (pct, ratePerHour) => `${pct.toFixed(0)}% · ${ratePerHour}/h`,
+        goalTime: 'TIME TO COIN GOAL',
+        goalInputLabel: 'Goal',
+        shortestTimeBadge: 'Fastest ETA',
+      },
+      farmlandsGoalCol: 'Goal Total',
+      woodlandsQtyPerCycleCol: 'Qty / Cycle',
+      woodlandsTotalGoalCol: 'Goal Total',
+      minesQtyPerCycleCol: 'Qty / Cycle',
+      minesTotalGoalCol: 'Goal Total',
+      calculatingStage: (level) => `Optimizing max profit (Lv. ${level})...`,
+      stageLabel: (level) => `Motor Home Lv. ${level}`,
     },
     purchasedPrompt: PURCHASED_RECIPES_TRANSLATIONS.en,
   },

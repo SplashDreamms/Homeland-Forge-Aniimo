@@ -7,6 +7,7 @@ import {
 export interface MachinePlannerTranslationBundle {
   headerTitle: string;
   headerSubtitle: string;
+  profitHeaderSubtitle: string;
   controls: {
     currentLevel: string;
     desiredLevel: string;
@@ -57,6 +58,7 @@ export interface MachinePlannerTranslationBundle {
     profitPerHourCol: string;
     shareCol: string;
     profitUntilCol: (level: number) => string;
+    profit24hCol: string;
     efficiencyCol: string;
     levelTagPrefix: (lvl: number) => string;
     levelShort: (lvl: number) => string;
@@ -84,6 +86,7 @@ export interface MachinePlannerTranslationBundle {
     recalculateBtn: string;
     recalculatingBtn: string;
     calculatingStage: (idx: number, total: number, from: number, to: number) => string;
+    calculatingProfitStage: (level: number) => string;
   };
   configModal: {
     title: string;
@@ -145,6 +148,8 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
     headerTitle: 'CENTRAL DE PRODUÇÃO',
     headerSubtitle:
       'Veja o que fabricar em cada instalação, os materiais necessários e o Aniimo ideal para máxima eficiência e lucro.',
+    profitHeaderSubtitle:
+      'Veja o que fabricar em cada instalação, os materiais necessários e o Aniimo ideal para gerar o maior lucro possível em pouco tempo.',
     controls: {
       currentLevel: 'Nível Atual',
       desiredLevel: 'Nível Desejado',
@@ -195,6 +200,7 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
       profitPerHourCol: 'Lucro / Hora',
       shareCol: 'Participação',
       profitUntilCol: (lvl) => `Lucro até Nv. ${lvl}`,
+      profit24hCol: 'Lucro (24h)',
       efficiencyCol: 'Eficiência',
       levelTagPrefix: (lvl) => `Level ${lvl}`,
       levelShort: (lvl) => `Nv. ${lvl}`,
@@ -224,6 +230,7 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
       recalculatingBtn: 'Calculando...',
       calculatingStage: (idx, total, from, to) =>
         `Otimizando etapa ${idx}/${total} (Nv. ${from} → ${to})...`,
+      calculatingProfitStage: (level) => `Otimizando lucro máximo (Nv. ${level})...`,
     },
     configModal: {
       title: 'Instalações Disponíveis do Jogador',
@@ -337,6 +344,8 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
     headerTitle: 'PRODUCTION HUB',
     headerSubtitle:
       'See what each facility should produce, required materials, and the ideal Aniimo operator for maximum efficiency and profit.',
+    profitHeaderSubtitle:
+      'See what each facility should craft, required materials, and the ideal Aniimo operator to earn the highest profit in the shortest time.',
     controls: {
       currentLevel: 'Current Level',
       desiredLevel: 'Desired Level',
@@ -387,6 +396,7 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
       profitPerHourCol: 'Profit / Hour',
       shareCol: 'Share',
       profitUntilCol: (lvl) => `Profit to Lv. ${lvl}`,
+      profit24hCol: 'Profit (24h)',
       efficiencyCol: 'Efficiency',
       levelTagPrefix: (lvl) => `Level ${lvl}`,
       levelShort: (lvl) => `Lv. ${lvl}`,
@@ -416,6 +426,7 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
       recalculatingBtn: 'Calculating...',
       calculatingStage: (idx, total, from, to) =>
         `Optimizing stage ${idx}/${total} (Lv. ${from} → ${to})...`,
+      calculatingProfitStage: (level) => `Optimizing max profit (Lv. ${level})...`,
     },
     configModal: {
       title: 'Available Player Machines',

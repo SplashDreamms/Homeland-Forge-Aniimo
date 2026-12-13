@@ -25,7 +25,7 @@ import {
   formatDutyReason,
   type SynergyMapTranslationBundle,
 } from '../../i18n/synergyMapTranslations';
-import type { LanguageCode } from '../../i18n/translations';
+import type { LanguageCode, ObjectiveId } from '../../i18n/translations';
 import { adaptCatalogForOptimizer } from '../../optimizer/catalogAdapter';
 import {
   clampEvolutionLevels,
@@ -85,6 +85,7 @@ import { PlannerCalculatingOverlay } from './PlannerCalculatingOverlay';
 
 interface SynergyMapViewProps {
   language: LanguageCode;
+  objective?: ObjectiveId;
   isDesktop: boolean;
   initialCurrentLevel?: number;
   currentLevel?: number;
@@ -1539,6 +1540,7 @@ function ClimateFreeMapCard({
 
 export function SynergyMapView({
   language,
+  objective = 'upgrade_motorhome',
   isDesktop,
   initialCurrentLevel,
   currentLevel: currentLevelProp,
@@ -1549,6 +1551,7 @@ export function SynergyMapView({
 }: SynergyMapViewProps) {
   const db = useDatabase();
   const t = SYNERGY_MAP_TRANSLATIONS[language];
+  const isProfitMode = objective === 'accumulate_money';
   const savedMach = useMemo(() => loadMachineSettings(), []);
 
   const initialLevels = useMemo(() => {
@@ -1562,8 +1565,8 @@ export function SynergyMapView({
       typeof desiredLevelProp === 'number'
         ? desiredLevelProp
         : savedMach?.desiredLevel ?? Math.min(MAX_HOME_LEVEL, startFrom + 1);
-    return clampEvolutionLevels(startFrom, startTo);
-  }, [currentLevelProp, desiredLevelProp, initialCurrentLevel, savedMach]);
+    return clampEvolutionLevels(startFrom, startTo, objective);
+  }, [currentLevelProp, desiredLevelProp, initialCurrentLevel, savedMach, objective]);
 
   const [fromLevel, setFromLevel] = useState<number>(initialLevels.fromLevel);
   const [toLevel, setToLevel] = useState<number>(initialLevels.toLevel);
@@ -1576,8 +1579,7 @@ export function SynergyMapView({
   );
   const [viewEventPrefs, setViewEventPrefs] = useState<EventPrefs>(() => loadEventPrefs());
   const seasonEnabled =
-    (viewEventPrefs.enabled || Boolean(savedMach?.seasonEnabled)) &&
-    activeStageFrom >= EVENT_MIN_HOME_LEVEL;
+    viewEventPrefs.enabled && activeStageFrom >= EVENT_MIN_HOME_LEVEL;
   const seasonCurrencyPerDay = viewEventPrefs.dailyBudget;
   const seasonPlotLimits = useMemo(() => getEventPlotLimits(viewEventPrefs), [viewEventPrefs]);
   const [machineOverrides, setMachineOverrides] = useState<MachineOverrideMap>(
@@ -1597,15 +1599,17 @@ export function SynergyMapView({
   );
 
   useEffect(() => {
-    if (typeof currentLevelProp === 'number' && typeof desiredLevelProp === 'number') {
-      const clamped = clampEvolutionLevels(currentLevelProp, desiredLevelProp);
+    if (typeof currentLevelProp === 'number') {
+      const targetDesired =
+        typeof desiredLevelProp === 'number' ? desiredLevelProp : currentLevelProp + 1;
+      const clamped = clampEvolutionLevels(currentLevelProp, targetDesired, objective);
       setFromLevel(clamped.fromLevel);
       setToLevel(clamped.toLevel);
       setActiveStageFrom((prev) =>
         prev >= clamped.fromLevel && prev < clamped.toLevel ? prev : clamped.fromLevel,
       );
     }
-  }, [currentLevelProp, desiredLevelProp]);
+  }, [currentLevelProp, desiredLevelProp, objective]);
 
   useEffect(() => {
     if (!isActive) return;
@@ -1700,7 +1704,7 @@ export function SynergyMapView({
     if (db.loading) return [];
     return resolveAutoStarWishRequiredItems({
       homeLevel: clampedStageFrom,
-      desiredHomeLevel: Math.max(clampedStageTo, toLevel),
+      desiredHomeLevel: isProfitMode ? clampedStageFrom : Math.max(clampedStageTo, toLevel),
       catalog,
       dbItems: db.items,
       dbRecipes: db.recipes,
@@ -1712,6 +1716,7 @@ export function SynergyMapView({
   }, [
     db.loading,
     clampedStageFrom,
+    isProfitMode,
     clampedStageTo,
     toLevel,
     catalog,
@@ -1738,6 +1743,7 @@ export function SynergyMapView({
   const stageSignature = useMemo(
     () =>
       buildSynergyStageSignature({
+        objective,
         atLevel: clampedStageFrom,
         targetNextLevel: clampedStageTo,
         maxAniimoLevel,
@@ -1752,6 +1758,7 @@ export function SynergyMapView({
         catalogFingerprint,
       }),
     [
+      objective,
       clampedStageFrom,
       clampedStageTo,
       maxAniimoLevel,
@@ -1789,6 +1796,7 @@ export function SynergyMapView({
       }
 
       const planInput = buildMachineStagePlanInput({
+        objective,
         atLevel: clampedStageFrom,
         targetNextLevel: clampedStageTo,
         stock: [],
@@ -1850,6 +1858,7 @@ export function SynergyMapView({
     [
       db.loading,
       stageSignature,
+      objective,
       clampedStageFrom,
       clampedStageTo,
       maxAniimoLevel,
@@ -1898,6 +1907,7 @@ export function SynergyMapView({
   const initialClusterBundle = useMemo(() => {
     if (!stageResult) return null;
     const planInput = buildMachineStagePlanInput({
+      objective,
       atLevel: clampedStageFrom,
       targetNextLevel: clampedStageTo,
       stock: [],
@@ -1906,6 +1916,7 @@ export function SynergyMapView({
       overrides: machineOverrides,
       seasonEnabled,
       seasonCurrencyPerDay,
+      seasonPlotLimits,
       exclude: excludedRecipes,
       skipLayouts: false,
       homeCraftPrefs,
@@ -1923,6 +1934,7 @@ export function SynergyMapView({
     });
   }, [
     stageResult,
+    objective,
     clampedStageFrom,
     clampedStageTo,
     maxAniimoLevel,
@@ -1930,6 +1942,7 @@ export function SynergyMapView({
     machineOverrides,
     seasonEnabled,
     seasonCurrencyPerDay,
+    seasonPlotLimits,
     excludedRecipes,
     homeCraftPrefs,
     forcedItemIds,
@@ -2128,7 +2141,11 @@ export function SynergyMapView({
             key="synergy-calc-overlay"
             variant="parchment-overlay"
             language={language}
-            contextChips={[t.controls.stageOption(clampedStageFrom, clampedStageTo)]}
+            contextChips={
+              isProfitMode
+                ? [language === 'pt-BR' ? `Motorhome Nv. ${clampedStageFrom}` : `Motorhome Lv. ${clampedStageFrom}`]
+                : [t.controls.stageOption(clampedStageFrom, clampedStageTo)]
+            }
           />
         )}
       </AnimatePresence>

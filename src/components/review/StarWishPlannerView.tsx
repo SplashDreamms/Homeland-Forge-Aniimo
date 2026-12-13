@@ -71,9 +71,9 @@ interface ImpactTooltipState {
 }
 
 const TREE_ARTWORK: Record<StarWishTreeId, string> = {
-  bola_de_pelucia: '/assets/aistudio/image_01a08620.webp',
-  docinho: '/assets/aistudio/image_30c0ba48.webp',
-  happot: '/assets/aistudio/image_be017825.webp',
+  bola_de_pelucia: './assets/aistudio/image_01a08620.webp',
+  docinho: './assets/aistudio/image_30c0ba48.webp',
+  happot: './assets/aistudio/image_be017825.webp',
 };
 
 const TREE_ARTWORK_TRANSPARENT: Partial<Record<StarWishTreeId, boolean>> = {
@@ -83,9 +83,9 @@ const TREE_ARTWORK_TRANSPARENT: Partial<Record<StarWishTreeId, boolean>> = {
 };
 
 const TREE_SMALL_ICON: Partial<Record<StarWishTreeId, string>> = {
-  bola_de_pelucia: '/assets/aistudio/image_9d8c175f.webp',
-  docinho: '/assets/aistudio/image_29b640f4.webp',
-  happot: '/assets/aistudio/image_eef1de67.webp',
+  bola_de_pelucia: './assets/aistudio/image_9d8c175f.webp',
+  docinho: './assets/aistudio/image_29b640f4.webp',
+  happot: './assets/aistudio/image_eef1de67.webp',
 };
 
 const TREE_SMALL_ICON_TRANSPARENT: Partial<Record<StarWishTreeId, boolean>> = {

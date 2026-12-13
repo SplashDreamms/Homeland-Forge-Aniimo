@@ -22,7 +22,7 @@ export interface AniimoFamilyDef {
 export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFamilyDef> = {
   nimbi: {
     id: 'nimbi',
-    iconUrl: '/assets/aniimo/an_8a9c8ef3a7af14.webp',
+    iconUrl: './assets/aniimo/an_8a9c8ef3a7af14.webp',
     names: {
       'pt-BR': { short: 'Turbo', full: 'Família Turbo (Nimbi / Turbo)' },
       en: { short: 'Turbo', full: 'Turbo Family (Nimbi / Turbo)' },
@@ -30,7 +30,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   iris: {
     id: 'iris',
-    iconUrl: '/assets/aniimo/an_3c2dc54da870a5.webp',
+    iconUrl: './assets/aniimo/an_3c2dc54da870a5.webp',
     names: {
       'pt-BR': { short: 'Iris', full: 'Família Iris (Iris / Irisal / Irisalis)' },
       en: { short: 'Iris', full: 'Iris Family (Iris / Irisal / Irisalis)' },
@@ -38,7 +38,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   musculontra: {
     id: 'musculontra',
-    iconUrl: '/assets/aniimo/an_7066e671bdb5e5.webp',
+    iconUrl: './assets/aniimo/an_7066e671bdb5e5.webp',
     imgClassName: 'translate-y-[12%]',
     names: {
       'pt-BR': {
@@ -53,7 +53,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   conchastro: {
     id: 'conchastro',
-    iconUrl: '/assets/aniimo/an_d78f8047e9f808.webp',
+    iconUrl: './assets/aniimo/an_d78f8047e9f808.webp',
     names: {
       'pt-BR': { short: 'Conchastro', full: 'Família Conchastro' },
       en: { short: 'Conchastro', full: 'Conchastro Family' },
@@ -61,7 +61,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   peixe_acucar: {
     id: 'peixe_acucar',
-    iconUrl: '/assets/aniimo/an_fb45ee34a0ed50.webp',
+    iconUrl: './assets/aniimo/an_fb45ee34a0ed50.webp',
     names: {
       'pt-BR': {
         short: 'Peixeçúcar',
@@ -75,7 +75,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   caralodia: {
     id: 'caralodia',
-    iconUrl: '/assets/aniimo/an_bcb7bbb460cf7b.webp',
+    iconUrl: './assets/aniimo/an_bcb7bbb460cf7b.webp',
     names: {
       'pt-BR': { short: 'Caralodia', full: 'Família Caralodia' },
       en: { short: 'Caralodia', full: 'Caralodia Family' },
@@ -83,7 +83,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   borbograca: {
     id: 'borbograca',
-    iconUrl: '/assets/aniimo/an_f5cc60bcd8e059.webp',
+    iconUrl: './assets/aniimo/an_f5cc60bcd8e059.webp',
     names: {
       'pt-BR': { short: 'Borbograça', full: 'Família Borbograça' },
       en: { short: 'Borbograça', full: 'Borbograça Family' },
@@ -91,7 +91,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   estelaris: {
     id: 'estelaris',
-    iconUrl: '/assets/aniimo/an_edc07a490ba6cb.webp',
+    iconUrl: './assets/aniimo/an_edc07a490ba6cb.webp',
     names: {
       'pt-BR': { short: 'Estelaris', full: 'Família Estelaris' },
       en: { short: 'Estelaris', full: 'Estelaris Family' },
@@ -99,7 +99,7 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
   },
   bolsifada: {
     id: 'bolsifada',
-    iconUrl: '/assets/aniimo/an_a390bc06cfaf34.webp',
+    iconUrl: './assets/aniimo/an_a390bc06cfaf34.webp',
     names: {
       'pt-BR': { short: 'Bolsifada', full: 'Família Bolsifada' },
       en: { short: 'Bolsifada', full: 'Bolsifada Family' },

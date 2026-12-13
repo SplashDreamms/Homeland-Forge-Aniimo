@@ -29,243 +29,17 @@ const MINERAL_SAND_ICON_URL =
   '/assets/icons/ic_efc89095e8259f.webp';
 const HOME_COIN_ICON_URL =
   '/assets/icons/ic_14a56687de37e8.webp';
-
-const EVOLUTION_ITEM_ICON_URLS: Record<string, string> = {
-  wood_block: WOOD_BLOCK_ICON_URL,
-  rough_lumber:
-    '/assets/icons/ic_8d78ed24bf6d7d.webp',
-  standard_planks:
-    '/assets/icons/ic_01e4bc6aa28cbb.webp',
-  laminated_beams:
-    '/assets/icons/ic_889a49fb041238.webp',
-  densified_timber_component:
-    '/assets/icons/ic_aa8cccdb0d1a5d.webp',
-  faux_wood_frame:
-    '/assets/icons/ic_ea04e381db36e9.webp',
-  mineral_sand: MINERAL_SAND_ICON_URL,
-  coarse_sifted_ore:
-    '/assets/icons/ic_12ec01e2325a5f.webp',
-  sintered_ore_brick:
-    '/assets/icons/ic_180ada339d7f31.webp',
-  refined_ore:
-    '/assets/icons/ic_6c95a4cbc6d9de.webp',
-  microcrystalline_ore_plate:
-    '/assets/icons/ic_499d4574e20d89.webp',
-  ceramoclast_component:
-    '/assets/icons/ic_c1504300d0e66f.webp',
-  rice_vinegar:
-    '/assets/icons/ic_a5915f9ba8b16d.webp',
-  advanced_wind_chime:
-    '/assets/icons/ic_6491950f0f5292.webp',
-  ginseng_porridge:
-    '/assets/icons/ic_da006e6791e961.webp',
-  grape_candy:
-    '/assets/icons/ic_271095b468e20f.webp',
-  quick_fresh_water:
-    '/assets/icons/ic_96c8b89b3fbcc1.webp',
-  quick_deep_rock_spring_water:
-    '/assets/icons/ic_cc2638529ffb09.webp',
-  quick_rice:
-    '/assets/icons/ic_ef26a282c1893d.webp',
-  quick_lemon:
-    '/assets/icons/ic_1e87aa85e8fc86.webp',
-  quick_coconut:
-    '/assets/icons/ic_23f7ca0157d166.webp',
-  quick_strawberry:
-    '/assets/icons/ic_7d966c029213d5.webp',
-  premium_wheat:
-    '/assets/icons/ic_90be53f464cae7.webp',
-  coconut_cocoa:
-    '/assets/icons/ic_18978af2e2e186.webp',
-  advanced_gemstone_dust:
-    '/assets/icons/ic_f13eded20fcaa3.webp',
-  quick_bamboo:
-    '/assets/icons/ic_491c6c31afd4a8.webp',
-  quick_wheat:
-    '/assets/icons/ic_fc4c09200b624b.webp',
-  rose_shortbread:
-    '/assets/icons/ic_03d1f2b55564a9.webp',
-  premium_rose_freshener:
-    '/assets/icons/ic_a0da05e9ddf218.webp',
-  quick_well_water:
-    '/assets/icons/ic_460ed646510328.webp',
-  quick_potato:
-    '/assets/icons/ic_d89d3448408482.webp',
-  apple_candy:
-    '/assets/icons/ic_de499f6de711b8.webp',
-  potato_kvass:
-    '/assets/icons/ic_a9b5807489a85c.webp',
-  lotion:
-    '/assets/icons/ic_df348fbe8ef63d.webp',
-  strawberry_candy:
-    '/assets/icons/ic_5580702d3fc419.webp',
-  flowers_in_a_bottle:
-    '/assets/icons/ic_b49b8755765ed9.webp',
-  advanced_lemon_incense:
-    '/assets/icons/ic_a2d76beac9d42c.webp',
-  premium_sweet_rice_wine:
-    '/assets/icons/ic_2fde0173381238.webp',
-  ginseng_water:
-    '/assets/icons/ic_ecd45f80b98a87.webp',
-  orange_flower_rice_drink:
-    '/assets/icons/ic_99befce9011ef9.webp',
-  maple_sugar_chunk:
-    '/assets/icons/ic_1cf0bedd443529.webp',
-  quick_maple_syrup:
-    '/assets/icons/ic_06f5a4ded37aaf.webp',
-  coconut_cookie:
-    '/assets/icons/ic_1a89b21c35818b.webp',
-  maple_candy_star:
-    '/assets/icons/ic_59b3fb63a416cf.webp',
-  candied_strawberries:
-    '/assets/icons/ic_5402e8b225db47.webp',
-  cranberry_juice:
-    '/assets/icons/ic_e15c0bc8ef276e.webp',
-  natural_mineral_spring_water:
-    '/assets/icons/ic_c8bc8f9b0ce7d6.webp',
-  quick_natural_mineral_spring_water:
-    '/assets/icons/ic_963271b091b06b.webp',
-  quick_natural_mineral_water:
-    '/assets/icons/ic_963271b091b06b.webp',
-  premium_soap:
-    '/assets/icons/ic_862b9d501e0907.webp',
-  coconut_cooler:
-    '/assets/icons/ic_d8eeec7d7c692e.webp',
-  premium_river_washed_stones:
-    '/assets/icons/ic_5580a35cce639d.webp',
-  maple_candy_roasted_potatoes:
-    '/assets/icons/ic_3be30479febde7.webp',
-  special_potato:
-    '/assets/icons/ic_3c418cfc0ed70b.webp',
-  strawberry_cream_puff:
-    '/assets/icons/ic_4e66e4d5ed5beb.webp',
-  coconut_milk_lotion:
-    '/assets/icons/ic_cd2af5b6a081b0.webp',
-  snowmelt_cold_spring:
-    '/assets/icons/ic_851dc74222e7cc.webp',
-  quick_snowmelt_cold_spring:
-    '/assets/icons/ic_0c602f268f8ba6.webp',
-  agave_fiber:
-    '/assets/icons/ic_442db48307d7da.webp',
-  dried_orange_flower:
-    '/assets/icons/ic_9a4489141a0996.webp',
-  orange_flower_skin_balm:
-    '/assets/icons/ic_dbc0b5239a6903.webp',
-  gold_speck_cap:
-    '/assets/icons/ic_17e399d1050079.webp',
-  gold_dust:
-    '/assets/icons/ic_f295dbecd38f30.webp',
-  gold_dust_sachet:
-    '/assets/icons/ic_10cff9280227d5.webp',
-  potato_starch:
-    '/assets/icons/ic_2a749478e57d4c.webp',
-  shredded_coconut_cake:
-    '/assets/icons/ic_03bc0d089cb6a0.webp',
-  cranberry_soft_cake:
-    '/assets/icons/ic_52939734acec54.webp',
-  sorghum:
-    '/assets/icons/ic_15060b576d3db4.webp',
-  sorghum_fermented_mash:
-    '/assets/icons/ic_02293cc1afea4f.webp',
-  flower_bread:
-    '/assets/icons/ic_d716e937208c2d.webp',
-  ice_pine:
-    '/assets/icons/ic_18a4acbb83a24d.webp',
-  little_ginger:
-    '/assets/icons/ic_9dfceaf7723ba3.webp',
-  frutas_sino_de_gelo:
-    '/assets/icons/ic_8830ea3ae30c2f.webp',
-  pine_needle_ginger_candy:
-    '/assets/icons/ic_7e1e80e4bb2c3f.webp',
-  pine_needle_ginger_tea:
-    '/assets/icons/ic_b38bacb4a444e1.webp',
-  pine_needle_wreath:
-    '/assets/icons/ic_d5fcf4833f052b.webp',
-  cedarwood_incense:
-    '/assets/icons/ic_ed52a3f84814a5.webp',
-  gingerbread_base:
-    '/assets/icons/ic_01776f218c93a7.webp',
-  pine_needle_gingerbread_house:
-    '/assets/icons/ic_5b27cf2a5d4b02.webp',
-  pine_needle_dye:
-    '/assets/icons/ic_a88bdd0ca3a32c.webp',
-  pine_needle_coaster:
-    '/assets/icons/ic_94d9e94e6f09d9.webp',
-  ginger_dye:
-    '/assets/icons/ic_ca738e27f17a79.webp',
-  gingerbread_man_stocking:
-    '/assets/icons/ic_c81d0d84f894a3.webp',
-  gingerbread_man:
-    '/assets/icons/ic_ca861d2eadd22a.webp',
-  ginger_yellow_scarf:
-    '/assets/icons/ic_78d9e7fff82d29.webp',
-  starfruit:
-    '/assets/icons/ic_ddd9dfc47cf482.webp',
-  honey:
-    '/assets/icons/ic_f2c4aa38cf6b24.webp',
-  honey_balm:
-    '/assets/icons/ic_6ca4a1e21ca8d3.webp',
-  shimmering_conch_shards:
-    '/assets/icons/ic_d9dc76e71b1a99.webp',
-  quick_shimmering_conch_shards:
-    '/assets/icons/ic_88fd25b1854c24.webp',
-  shimmering_conch_sand:
-    '/assets/icons/ic_7fa6c8bbeaae71.webp',
-  shimmering_conch_powder:
-    '/assets/icons/ic_83718acee347e6.webp',
-  sorghum_flour:
-    '/assets/icons/ic_01b04eae1c8a8c.webp',
-  silver_ore:
-    '/assets/icons/ic_4cb963d15973e5.webp',
-  bright_silver_powder:
-    '/assets/icons/ic_8f7ded3d472eda.webp',
-  coffee_fruit:
-    '/assets/icons/ic_eb2155a15d96f2.webp',
-  coffee_beans:
-    '/assets/icons/ic_797f10196c6d18.webp',
-  ground_coffee:
-    '/assets/icons/ic_998191dae16640.webp',
-  sisal_plush_mat:
-    '/assets/icons/ic_72c0998a1bd205.webp',
-  shimmering_conch_shawl:
-    '/assets/icons/ic_5c6ad4ff751c20.webp',
-  premium_shimmering_conch_shawl:
-    '/assets/icons/ic_6561330506797b.webp',
-  shimmering_conch_cushion:
-    '/assets/icons/ic_37d70eec216774.webp',
-  hot_cocoa:
-    '/assets/icons/ic_2957e645f63280.webp',
-  orange_flower_dew:
-    '/assets/icons/ic_297ae94322809b.webp',
-  agave_drink:
-    '/assets/icons/ic_2f9feb1ff38880.webp',
-  red_sorghum_rice_drink:
-    '/assets/icons/ic_431b1d8293abbb.webp',
-  sweet_cone:
-    '/assets/icons/ic_6690afd3015290.webp',
-  quick_sweet_cone:
-    '/assets/icons/ic_8951c3ef40b636.webp',
-  sugar_core_sweet_cone:
-    '/assets/icons/ic_a1c5c0764666a0.webp',
-  cocoa_sweet_cone:
-    '/assets/icons/ic_27dafd74702da9.webp',
-  mixed_perfume:
-    '/assets/icons/ic_bb2bafd1eeb52e.webp',
-  premium_mixed_perfume:
-    '/assets/icons/ic_87a4f714d962ae.webp',
-  candied_orange_flower:
-    '/assets/icons/ic_9b7bb9555798c7.webp',
-  quick_petals:
-    '/assets/icons/ic_bf7ee6f6b1f692.webp',
-};
 import {
   EVOLUTION_ITEM_PT_NAMES,
   EVOLUTION_TRANSLATIONS,
 } from '../../i18n/evolutionTranslations';
 import { MACHINE_PLANNER_TRANSLATIONS } from '../../i18n/machinePlannerTranslations';
 import { REVIEW_TRANSLATIONS } from '../../i18n/reviewTranslations';
-import type { LanguageCode } from '../../i18n/translations';
-import { adaptCatalogForOptimizer } from '../../optimizer/catalogAdapter';
+import type { LanguageCode, ObjectiveId } from '../../i18n/translations';
+import {
+  adaptCatalogForOptimizer,
+  DEFAULT_ITEM_IMAGE_URLS,
+} from '../../optimizer/catalogAdapter';
 import {
   aggregateLevelUpRequirements,
   applyStockToEvolutionRequirements,
@@ -287,6 +61,7 @@ import {
 import type { MachineOverrideMap } from '../../optimizer/machinePlanner';
 import { baseItemName } from '../../optimizer/models';
 import {
+  DEFAULT_PROFIT_GOAL_COINS,
   EVENT_PREFS_EVENT,
   FOOD_ENERGY_PREFS_EVENT,
   FORCED_ITEM_PREFS_EVENT,
@@ -336,8 +111,15 @@ import { OrnateFleuronBracket, OrnatePageTitleBlock } from './OrnateTitle';
 import { PlannerCalculatingOverlay } from './PlannerCalculatingOverlay';
 import { PurchasedRecipesModal } from './PurchasedRecipesModal';
 
+const EVOLUTION_ITEM_ICON_URLS: Record<string, string> = {
+  ...DEFAULT_ITEM_IMAGE_URLS,
+  wood_block: WOOD_BLOCK_ICON_URL,
+  mineral_sand: MINERAL_SAND_ICON_URL,
+};
+
 interface EvolutionPlannerViewProps {
   language: LanguageCode;
+  objective?: ObjectiveId;
   onBackToHome?: () => void;
   isDesktop: boolean;
   backLabel?: string;
@@ -516,6 +298,25 @@ function formatDurationDisplay(seconds: number): string {
   return hours > 0 ? `${days} d ${hours} h` : `${days} d`;
 }
 
+function formatCompactCoins(value: number, language: LanguageCode): string {
+  if (!Number.isFinite(value) || value <= 0) return '0';
+  const locale = language === 'pt-BR' ? 'pt-BR' : 'en-US';
+  if (value >= 1_000_000) {
+    return `${(value / 1_000_000).toLocaleString(locale, { maximumFractionDigits: 1 })}M`;
+  }
+  if (value >= 1_000) {
+    return `${Math.round(value / 1_000).toLocaleString(locale)}k`;
+  }
+  return Math.round(value).toLocaleString(locale);
+}
+
+const PROFIT_GOAL_PRESETS: ReadonlyArray<{ label: string; value: number }> = [
+  { label: '100K', value: 100_000 },
+  { label: '500K', value: 500_000 },
+  { label: '1M', value: 1_000_000 },
+  { label: '5M', value: 5_000_000 },
+];
+
 function formatCycleDuration(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return '—';
   const s = Math.round(seconds);
@@ -558,6 +359,7 @@ function resolveEvolutionItemName(
 
 export function EvolutionPlannerView({
   language,
+  objective = 'upgrade_motorhome',
   isDesktop,
   initialCurrentLevel,
   currentLevel: currentLevelProp,
@@ -569,20 +371,25 @@ export function EvolutionPlannerView({
 }: EvolutionPlannerViewProps) {
   const db = useDatabase();
   const t = EVOLUTION_TRANSLATIONS[language];
+  const isProfitMode = objective === 'accumulate_money';
 
   const [initialSaved] = useState(() => loadEvolutionSettings());
 
   const resolvedInitialFrom = (() => {
+    const maxFrom = isProfitMode ? MAX_HOME_LEVEL : MAX_HOME_LEVEL - 1;
     if (typeof initialCurrentLevel === 'number' && Number.isFinite(initialCurrentLevel)) {
-      return Math.max(1, Math.min(MAX_HOME_LEVEL - 1, Math.round(initialCurrentLevel)));
+      return Math.max(1, Math.min(maxFrom, Math.round(initialCurrentLevel)));
     }
     if (initialSaved && Number.isFinite(initialSaved.currentLevel)) {
-      return Math.max(1, Math.min(MAX_HOME_LEVEL - 1, Math.round(initialSaved.currentLevel)));
+      return Math.max(1, Math.min(maxFrom, Math.round(initialSaved.currentLevel)));
     }
     return 10;
   })();
 
   const resolvedInitialTo = (() => {
+    if (isProfitMode) {
+      return resolvedInitialFrom + 1;
+    }
     if (
       initialSaved &&
       Number.isFinite(initialSaved.desiredLevel) &&
@@ -618,6 +425,12 @@ export function EvolutionPlannerView({
   );
   const [ownedStock, setOwnedStock] = useState<Record<string, number>>(
     () => initialSaved?.ownedStock ?? {},
+  );
+  const [profitGoalCoins, setProfitGoalCoins] = useState<number>(
+    () => initialSaved?.profitGoalCoins ?? DEFAULT_PROFIT_GOAL_COINS,
+  );
+  const [goalInputText, setGoalInputText] = useState<string>(
+    () => String(initialSaved?.profitGoalCoins ?? DEFAULT_PROFIT_GOAL_COINS),
   );
 
   const [isSolving, setIsSolving] = useState<boolean>(false);
@@ -780,8 +593,8 @@ export function EvolutionPlannerView({
   }, [db.items]);
 
   const { fromLevel, toLevel } = useMemo(
-    () => clampEvolutionLevels(currentLevel, desiredLevel),
-    [currentLevel, desiredLevel],
+    () => clampEvolutionLevels(currentLevel, desiredLevel, objective),
+    [currentLevel, desiredLevel, objective],
   );
 
   const defaultFarmlands = useMemo(
@@ -826,7 +639,7 @@ export function EvolutionPlannerView({
     if (db.loading) return [];
     return resolveAutoStarWishRequiredItems({
       homeLevel: fromLevel,
-      desiredHomeLevel: toLevel,
+      desiredHomeLevel: isProfitMode ? fromLevel : toLevel,
       catalog,
       dbItems: db.items,
       dbRecipes: db.recipes,
@@ -838,6 +651,7 @@ export function EvolutionPlannerView({
   }, [
     db.loading,
     fromLevel,
+    isProfitMode,
     toLevel,
     catalog,
     db.items,
@@ -855,7 +669,9 @@ export function EvolutionPlannerView({
     () => getForcedItemIdsSignature(forcedItemIds),
     [forcedItemIds],
   );
-  const seasonEnabled = eventPrefs.enabled && toLevel > EVENT_MIN_HOME_LEVEL;
+  const seasonEnabled =
+    eventPrefs.enabled &&
+    (isProfitMode ? fromLevel >= EVENT_MIN_HOME_LEVEL : toLevel > EVENT_MIN_HOME_LEVEL);
   const seasonCurrencyPerDay = eventPrefs.dailyBudget;
   const seasonPlotLimits = useMemo(() => getEventPlotLimits(eventPrefs), [eventPrefs]);
   const foodEnergySelection = useMemo(() => {
@@ -884,8 +700,14 @@ export function EvolutionPlannerView({
     () => getFoodEnergyKey(foodEnergyPrefs, foodEnergySelection?.itemId ?? null),
     [foodEnergyPrefs, foodEnergySelection],
   );
-  const ownedStockSig = useMemo(() => getOwnedStockSignature(ownedStock), [ownedStock]);
-  const initialStockList = useMemo(() => ownedStockToArray(ownedStock), [ownedStock]);
+  const ownedStockSig = useMemo(
+    () => (isProfitMode ? '0' : getOwnedStockSignature(ownedStock)),
+    [isProfitMode, ownedStock],
+  );
+  const initialStockList = useMemo(
+    () => (isProfitMode ? [] : ownedStockToArray(ownedStock)),
+    [isProfitMode, ownedStock],
+  );
 
   const updateOwnedStock = useCallback((itemId: string, rawVal: number) => {
     const qty =
@@ -904,6 +726,7 @@ export function EvolutionPlannerView({
   const planSignature = useMemo(
     () =>
       buildEvolutionPlanSignature({
+        objective,
         fromLevel,
         toLevel,
         farmlandCountOverride: farmlandOverride !== null ? displayedFarmlands : null,
@@ -920,6 +743,7 @@ export function EvolutionPlannerView({
         catalogFingerprint,
       }),
     [
+      objective,
       fromLevel,
       toLevel,
       farmlandOverride,
@@ -949,13 +773,24 @@ export function EvolutionPlannerView({
   useEffect(() => {
     saveEvolutionSettings({
       currentLevel: fromLevel,
-      desiredLevel: toLevel,
+      desiredLevel: isProfitMode ? (initialSaved?.desiredLevel ?? Math.min(MAX_HOME_LEVEL, fromLevel + 1)) : toLevel,
       farmlandOverride,
       woodlandOverride,
       mineOverride,
       ownedStock,
+      profitGoalCoins,
     });
-  }, [fromLevel, toLevel, farmlandOverride, woodlandOverride, mineOverride, ownedStock]);
+  }, [
+    fromLevel,
+    isProfitMode,
+    initialSaved?.desiredLevel,
+    toLevel,
+    farmlandOverride,
+    woodlandOverride,
+    mineOverride,
+    ownedStock,
+    profitGoalCoins,
+  ]);
 
   useEffect(() => {
     if (!isActive) {
@@ -1009,6 +844,7 @@ export function EvolutionPlannerView({
           initialStock: initialStockList,
           buildInput: (lvl, stock) =>
             buildEvolutionStageInput({
+              objective,
               atLevel: lvl,
               targetNextLevel: lvl + 1,
               stock,
@@ -1058,6 +894,7 @@ export function EvolutionPlannerView({
     [
       db.loading,
       planSignature,
+      objective,
       fromLevel,
       toLevel,
       initialStockList,
@@ -1118,7 +955,7 @@ export function EvolutionPlannerView({
     }
   }, [fromLevel]);
 
-  const summary = useMemo(
+  const rawSummary = useMemo(
     () =>
       summarizeEvolutionPlans({
         stages: stageResults,
@@ -1128,6 +965,38 @@ export function EvolutionPlannerView({
         mineCountAtStart: displayedMines,
       }),
     [stageResults, catalog, displayedFarmlands, displayedWoodlands, displayedMines],
+  );
+
+  const effectiveGoalCoins = Math.max(1000, profitGoalCoins);
+  const goalEtaSeconds =
+    isProfitMode && rawSummary.totalCoinsPerSecond > 0
+      ? Math.max(1, effectiveGoalCoins / rawSummary.totalCoinsPerSecond)
+      : isProfitMode
+        ? 86400
+        : 0;
+
+  const summary = useMemo(
+    () =>
+      isProfitMode
+        ? summarizeEvolutionPlans({
+            stages: stageResults,
+            catalog,
+            farmlandCountAtStart: displayedFarmlands,
+            woodlandCountAtStart: displayedWoodlands,
+            mineCountAtStart: displayedMines,
+            horizonSeconds: goalEtaSeconds,
+          })
+        : rawSummary,
+    [
+      isProfitMode,
+      rawSummary,
+      stageResults,
+      catalog,
+      displayedFarmlands,
+      displayedWoodlands,
+      displayedMines,
+      goalEtaSeconds,
+    ],
   );
 
   const woodConvertedItems = useMemo(
@@ -1340,8 +1209,8 @@ export function EvolutionPlannerView({
           isDesktop={isDesktop}
           sizeVariant="hero"
           maxWidthDesktop="max-w-[78%]"
-          title={t.headerTitle}
-          subtitle={t.headerSubtitle}
+          title={isProfitMode ? t.profitMode.headerTitle : t.headerTitle}
+          subtitle={isProfitMode ? t.profitMode.headerSubtitle : t.headerSubtitle}
           icon={
             <Caravan
               className={
@@ -1448,7 +1317,11 @@ export function EvolutionPlannerView({
                         ? 'flex min-w-0 items-center gap-[0.48cqw]'
                         : 'flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2'
                     }
-                    title={t.objectiveTemplate(fromLevel, toLevel)}
+                    title={
+                      isProfitMode
+                        ? t.profitMode.objectiveTemplate(fromLevel)
+                        : t.objectiveTemplate(fromLevel, toLevel)
+                    }
                   >
                     <span
                       className={
@@ -1474,7 +1347,9 @@ export function EvolutionPlannerView({
                           : 'font-serif-book text-xs font-semibold leading-snug text-[#2E1305] sm:text-[13px]'
                       }
                     >
-                      {t.objectiveTemplate(fromLevel, toLevel)}
+                      {isProfitMode
+                        ? t.profitMode.objectiveTemplate(fromLevel)
+                        : t.objectiveTemplate(fromLevel, toLevel)}
                     </p>
                   </div>
                 </div>
@@ -1662,8 +1537,11 @@ export function EvolutionPlannerView({
           })()}
         </section>
 
-        {/* 3. Requisitos de Evolução (4 Illustrated Parchment Cards) */}
-        <section aria-label={t.requirementsHeading} className="shrink-0">
+        {/* 3. Requisitos de Evolução / Resumo de Lucro (4 Illustrated Parchment Cards) */}
+        <section
+          aria-label={isProfitMode ? t.profitMode.heading : t.requirementsHeading}
+          className="shrink-0"
+        >
           <div
             className={
               isDesktop
@@ -1682,7 +1560,7 @@ export function EvolutionPlannerView({
                   : 'hf-hero-title-parchment text-xl font-black tracking-wide sm:text-2xl'
               }
             >
-              {t.requirementsHeading}
+              {isProfitMode ? t.profitMode.heading : t.requirementsHeading}
             </h2>
             <OrnateFleuronBracket
               flip
@@ -1691,13 +1569,349 @@ export function EvolutionPlannerView({
             />
           </div>
 
-          <div
-            className={
-              isDesktop
-                ? `${desktopRequirementsGridClass} items-stretch`
-                : 'grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2 lg:grid-cols-4'
-            }
-          >
+          {isProfitMode ? (
+            <div
+              className={
+                isDesktop
+                  ? 'grid grid-cols-4 items-stretch gap-[0.68cqw]'
+                  : 'grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2 lg:grid-cols-4'
+              }
+            >
+              {/* Profit Card 1: LUCRO / HORA */}
+              <div
+                className={
+                  isDesktop
+                    ? 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-center rounded-[1.05cqw] border-[0.14cqw] px-[0.62cqw] py-[0.45cqw]'
+                    : 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-center rounded-2xl border-2 p-3'
+                }
+              >
+                <img
+                  src={HOME_COIN_ICON_URL}
+                  alt={t.profitMode.cards.profitPerHour}
+                  referrerPolicy="no-referrer"
+                  className={
+                    isDesktop
+                      ? 'h-[3.15cqw] w-[3.45cqw] object-contain drop-shadow-[0_2px_4px_rgba(45,22,6,0.28)] transition-transform duration-200 group-hover:scale-108'
+                      : 'h-12 w-12 object-contain drop-shadow-[0_2px_4px_rgba(45,22,6,0.28)] transition-transform duration-200 group-hover:scale-108'
+                  }
+                />
+                <div
+                  className={
+                    isDesktop
+                      ? 'hf-title-ornate mt-[0.1cqw] text-center text-[0.76cqw] font-extrabold leading-tight tracking-[0.03em]'
+                      : 'hf-title-ornate mt-1 text-center text-xs font-extrabold leading-tight tracking-wide'
+                  }
+                >
+                  {t.profitMode.cards.profitPerHour}
+                </div>
+                <div
+                  className={
+                    isDesktop
+                      ? 'hf-pill-forest mt-[0.2cqw] flex w-full items-center justify-center rounded-[0.65cqw] border-[0.12cqw] px-[0.35cqw] py-[0.2cqw]'
+                      : 'hf-pill-forest mt-1.5 flex w-full items-center justify-center rounded-xl border px-2 py-1'
+                  }
+                >
+                  <span
+                    className={
+                      isDesktop
+                        ? 'whitespace-nowrap font-display-book text-[1.12cqw] font-bold leading-none tabular-nums text-[#FBF2DC]'
+                        : 'whitespace-nowrap font-display-book text-lg font-bold leading-none tabular-nums text-[#FBF2DC]'
+                    }
+                  >
+                    {isSolving
+                      ? '—'
+                      : stageResults.length > 0
+                        ? formatNumberLocale(Math.round(summary.totalCoinsPerHour), language)
+                        : t.cards.unavailable}
+                  </span>
+                </div>
+              </div>
+
+              {/* Profit Card 2: LUCRO EM 24 HORAS */}
+              <div
+                className={
+                  isDesktop
+                    ? 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-center rounded-[1.05cqw] border-[0.14cqw] px-[0.62cqw] py-[0.45cqw]'
+                    : 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-center rounded-2xl border-2 p-3'
+                }
+              >
+                <img
+                  src={HOME_COIN_ICON_URL}
+                  alt={t.profitMode.cards.profit24h}
+                  referrerPolicy="no-referrer"
+                  className={
+                    isDesktop
+                      ? 'h-[3.15cqw] w-[3.45cqw] object-contain drop-shadow-[0_2px_4px_rgba(45,22,6,0.28)] transition-transform duration-200 group-hover:scale-108'
+                      : 'h-12 w-12 object-contain drop-shadow-[0_2px_4px_rgba(45,22,6,0.28)] transition-transform duration-200 group-hover:scale-108'
+                  }
+                />
+                <div
+                  className={
+                    isDesktop
+                      ? 'hf-title-ornate mt-[0.1cqw] text-center text-[0.76cqw] font-extrabold leading-tight tracking-[0.03em]'
+                      : 'hf-title-ornate mt-1 text-center text-xs font-extrabold leading-tight tracking-wide'
+                  }
+                >
+                  {t.profitMode.cards.profit24h}
+                </div>
+                <div
+                  className={
+                    isDesktop
+                      ? 'hf-pill-forest mt-[0.2cqw] flex w-full items-center justify-center rounded-[0.65cqw] border-[0.12cqw] px-[0.35cqw] py-[0.2cqw]'
+                      : 'hf-pill-forest mt-1.5 flex w-full items-center justify-center rounded-xl border px-2 py-1'
+                  }
+                >
+                  <span
+                    className={
+                      isDesktop
+                        ? 'whitespace-nowrap font-display-book text-[1.12cqw] font-bold leading-none tabular-nums text-[#FBF2DC]'
+                        : 'whitespace-nowrap font-display-book text-lg font-bold leading-none tabular-nums text-[#FBF2DC]'
+                    }
+                  >
+                    {isSolving
+                      ? '—'
+                      : stageResults.length > 0
+                        ? formatNumberLocale(Math.round(summary.totalCoinsPerHour * 24), language)
+                        : t.cards.unavailable}
+                  </span>
+                </div>
+              </div>
+
+              {/* Profit Card 3: MAIOR FONTE DE LUCRO */}
+              {(() => {
+                const topStream = summary.topStreams[0] ?? null;
+                const topIconUrl = topStream
+                  ? EVOLUTION_ITEM_ICON_URLS[topStream.itemId] ??
+                    catalog.itemImageUrls[topStream.itemId] ??
+                    EVOLUTION_ITEM_ICON_URLS[baseItemName(topStream.itemId)] ??
+                    catalog.itemImageUrls[baseItemName(topStream.itemId)]
+                  : undefined;
+                const topName = topStream
+                  ? resolveEvolutionItemName(
+                      topStream.itemId,
+                      language,
+                      catalog.displayNames,
+                      ptCatalogNames,
+                    )
+                  : t.profitMode.cards.noProfitStream;
+                return (
+                  <div
+                    className={
+                      isDesktop
+                        ? 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-center rounded-[1.05cqw] border-[0.14cqw] px-[0.62cqw] py-[0.45cqw]'
+                        : 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-center rounded-2xl border-2 p-3'
+                    }
+                  >
+                    <img
+                      src={topIconUrl ?? HOME_COIN_ICON_URL}
+                      alt={topName}
+                      referrerPolicy="no-referrer"
+                      className={
+                        isDesktop
+                          ? 'h-[3.15cqw] w-[3.45cqw] object-contain drop-shadow-[0_2px_4px_rgba(45,22,6,0.28)] transition-transform duration-200 group-hover:scale-108'
+                          : 'h-12 w-12 object-contain drop-shadow-[0_2px_4px_rgba(45,22,6,0.28)] transition-transform duration-200 group-hover:scale-108'
+                      }
+                    />
+                    <div
+                      title={`${t.profitMode.cards.topSource}: ${isSolving ? '—' : topName}`}
+                      className={
+                        isDesktop
+                          ? 'mt-[0.1cqw] flex max-w-full min-w-0 items-baseline justify-center gap-[0.26cqw] text-center leading-tight'
+                          : 'mt-1 flex max-w-full min-w-0 items-baseline justify-center gap-1 text-center leading-tight'
+                      }
+                    >
+                      <span
+                        className={
+                          isDesktop
+                            ? 'hf-title-ornate shrink-0 text-[0.74cqw] font-extrabold tracking-[0.03em]'
+                            : 'hf-title-ornate shrink-0 text-xs font-extrabold tracking-wide'
+                        }
+                      >
+                        {t.profitMode.cards.topSource}:
+                      </span>
+                      <span
+                        className={
+                          isDesktop
+                            ? 'min-w-0 truncate font-serif-book text-[0.72cqw] font-bold text-[#351A09]'
+                            : 'min-w-0 truncate font-serif-book text-xs font-bold text-[#351A09]'
+                        }
+                      >
+                        {isSolving ? '—' : topName}
+                      </span>
+                    </div>
+                    <div
+                      className={
+                        isDesktop
+                          ? 'hf-pill-forest mt-[0.2cqw] flex w-full items-center justify-center rounded-[0.65cqw] border-[0.12cqw] px-[0.35cqw] py-[0.2cqw]'
+                          : 'hf-pill-forest mt-1.5 flex w-full items-center justify-center rounded-xl border px-2 py-1'
+                      }
+                    >
+                      <span
+                        className={
+                          isDesktop
+                            ? 'whitespace-nowrap font-display-book text-[0.94cqw] font-bold leading-none tabular-nums text-[#FBF2DC]'
+                            : 'whitespace-nowrap font-display-book text-base font-bold leading-none tabular-nums text-[#FBF2DC]'
+                        }
+                      >
+                        {isSolving
+                          ? '—'
+                          : topStream
+                            ? t.profitMode.cards.shareFormat(
+                                topStream.sharePct,
+                                formatCompactCoins(topStream.coinsPerHour, language),
+                              )
+                            : '—'}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Profit Card 4: TEMPO P/ META DE MOEDAS */}
+              <div
+                className={
+                  isDesktop
+                    ? 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-between rounded-[1.05cqw] border-[0.14cqw] px-[0.62cqw] py-[0.42cqw]'
+                    : 'group hf-card-parchment hf-card-interactive flex h-full flex-col items-center justify-between gap-1.5 rounded-2xl border-2 p-3'
+                }
+              >
+                <div className="flex items-center justify-center gap-1.5">
+                  <HourglassBotanicalIcon
+                    className={isDesktop ? 'h-[1.55cqw] w-[1.85cqw] shrink-0' : 'h-7 w-8 shrink-0'}
+                  />
+                  <div
+                    className={
+                      isDesktop
+                        ? 'hf-title-ornate text-center text-[0.72cqw] font-extrabold leading-tight tracking-[0.03em]'
+                        : 'hf-title-ornate text-center text-xs font-extrabold leading-tight tracking-wide'
+                    }
+                  >
+                    {t.profitMode.cards.goalTime}
+                  </div>
+                </div>
+
+                <div
+                  className={
+                    isDesktop
+                      ? 'grid w-full grid-cols-4 gap-[0.22cqw]'
+                      : 'grid w-full grid-cols-4 gap-1'
+                  }
+                >
+                  {PROFIT_GOAL_PRESETS.map((preset) => {
+                    const active = effectiveGoalCoins === preset.value;
+                    return (
+                      <button
+                        key={preset.value}
+                        type="button"
+                        onClick={() => {
+                          setProfitGoalCoins(preset.value);
+                          setGoalInputText(String(preset.value));
+                        }}
+                        className={`cursor-pointer rounded-md border font-mono font-bold tabular-nums transition-colors ${
+                          isDesktop ? 'py-[0.12cqw] text-[0.55cqw]' : 'py-1 text-[10.5px]'
+                        } ${
+                          active
+                            ? 'border-[#254A1B] bg-[#1A351E] text-[#FBF2DC]'
+                            : 'border-[#9E6E30]/45 bg-[#FFF7E2]/90 text-[#5B3210] hover:border-[#366B24] hover:bg-[#EFE0BC]'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div
+                  className={
+                    isDesktop
+                      ? 'flex w-full items-center gap-[0.3cqw] rounded-[0.5cqw] border border-[#9E6E30]/50 bg-[#FFFDF7] px-[0.38cqw] py-[0.14cqw] focus-within:border-[#366B24]'
+                      : 'flex w-full items-center gap-1.5 rounded-xl border border-[#9E6E30]/50 bg-[#FFFDF7] px-2.5 py-1 focus-within:border-[#366B24]'
+                  }
+                >
+                  <img
+                    src={HOME_COIN_ICON_URL}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    className={isDesktop ? 'h-[0.95cqw] w-[0.95cqw] shrink-0 object-contain' : 'h-4 w-4 shrink-0 object-contain'}
+                  />
+                  <span
+                    className={
+                      isDesktop
+                        ? 'shrink-0 font-serif-book text-[0.58cqw] font-bold text-[#6A3E1B]'
+                        : 'shrink-0 font-serif-book text-[11px] font-bold text-[#6A3E1B]'
+                    }
+                  >
+                    {t.profitMode.cards.goalInputLabel}:
+                  </span>
+                  <input
+                    type="number"
+                    min={1000}
+                    step={50000}
+                    value={goalInputText}
+                    aria-label={t.profitMode.cards.goalInputLabel}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setGoalInputText(raw);
+                      const parsed = Number(raw);
+                      if (Number.isFinite(parsed) && parsed >= 1000) {
+                        setProfitGoalCoins(Math.min(1_000_000_000, Math.round(parsed)));
+                      }
+                    }}
+                    onBlur={() => {
+                      const parsed = Number(goalInputText);
+                      const clamped =
+                        Number.isFinite(parsed) && parsed >= 1000
+                          ? Math.min(1_000_000_000, Math.round(parsed))
+                          : effectiveGoalCoins;
+                      setProfitGoalCoins(clamped);
+                      setGoalInputText(String(clamped));
+                    }}
+                    className={
+                      isDesktop
+                        ? 'min-w-0 flex-1 bg-transparent text-right font-mono text-[0.68cqw] font-bold tabular-nums text-[#2A1506] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
+                        : 'min-w-0 flex-1 bg-transparent text-right font-mono text-xs font-bold tabular-nums text-[#2A1506] focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
+                    }
+                  />
+                </div>
+
+                <div
+                  className={
+                    isDesktop
+                      ? 'hf-pill-forest flex w-full items-center justify-center gap-[0.28cqw] rounded-[0.65cqw] border-[0.12cqw] px-[0.35cqw] py-[0.18cqw]'
+                      : 'hf-pill-forest flex w-full items-center justify-center gap-1.5 rounded-xl border px-2 py-1'
+                  }
+                >
+                  <CalendarClock
+                    className={
+                      isDesktop
+                        ? 'h-[0.86cqw] w-[0.86cqw] shrink-0 text-[#F2CD6D]'
+                        : 'h-4 w-4 shrink-0 text-[#F2CD6D]'
+                    }
+                  />
+                  <span
+                    className={
+                      isDesktop
+                        ? 'whitespace-nowrap font-display-book text-[1.05cqw] font-bold leading-none tabular-nums text-[#FBF2DC]'
+                        : 'whitespace-nowrap font-display-book text-lg font-bold leading-none tabular-nums text-[#FBF2DC]'
+                    }
+                  >
+                    {isSolving
+                      ? '—'
+                      : stageResults.length > 0 && rawSummary.totalCoinsPerSecond > 0
+                        ? formatDurationDisplay(goalEtaSeconds)
+                        : t.cards.unavailable}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div
+              className={
+                isDesktop
+                  ? `${desktopRequirementsGridClass} items-stretch`
+                  : 'grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2 lg:grid-cols-4'
+              }
+            >
             {/* Card 1: BLOCO DE MADEIRA -> VIGAS LAMINADAS (Click to inspect all 6 stages) */}
             <div
               ref={woodReqCardRef}
@@ -2490,7 +2704,8 @@ export function EvolutionPlannerView({
                 </span>
               </div>
             </div>
-          </div>
+            </div>
+          )}
         </section>
 
         {/* 4. Triple Production Columns: Woodlands, Mines & Farmlands */}
@@ -2640,7 +2855,11 @@ export function EvolutionPlannerView({
                       {t.woodlands.plotsCol}
                     </th>
                     <th className={isDesktop ? 'px-[0.26cqw] py-[0.26cqw] text-center font-bold' : 'px-1.5 py-1.5 text-center font-bold'}>
-                      {renderPerCycleHeader(t.woodlands.woodPerCycleCol)}
+                      {renderPerCycleHeader(
+                        isProfitMode
+                          ? t.profitMode.woodlandsQtyPerCycleCol
+                          : t.woodlands.woodPerCycleCol,
+                      )}
                     </th>
                     <th className={isDesktop ? 'px-[0.26cqw] py-[0.3cqw] text-center font-bold' : 'px-1.5 py-1.5 text-center font-bold'}>
                       {t.woodlands.prodTimeCol}
@@ -2649,7 +2868,7 @@ export function EvolutionPlannerView({
                       {t.woodlands.cyclesCol}
                     </th>
                     <th className={isDesktop ? 'px-[0.42cqw] py-[0.3cqw] text-right font-bold' : 'px-2 py-1.5 text-right font-bold'}>
-                      {t.woodlands.totalWoodCol}
+                      {isProfitMode ? t.profitMode.woodlandsTotalGoalCol : t.woodlands.totalWoodCol}
                     </th>
                   </tr>
                 </thead>
@@ -2755,7 +2974,12 @@ export function EvolutionPlannerView({
                             {row.plots}×
                           </td>
                           <td className={isDesktop ? 'px-[0.26cqw] py-1 text-center font-serif-book font-bold tabular-nums text-[#2B1406]' : 'px-1.5 py-1 text-center font-serif-book font-bold tabular-nums text-[#2B1406]'}>
-                            {formatNumberLocale(row.woodPerCycle, language)}
+                            {formatNumberLocale(
+                              isProfitMode && row.mainYieldPerCycle > 0
+                                ? row.mainYieldPerCycle
+                                : row.woodPerCycle,
+                              language,
+                            )}
                           </td>
                           <td className={isDesktop ? 'whitespace-nowrap px-[0.26cqw] py-1 text-center font-serif-book font-semibold tabular-nums text-[#45240D]' : 'whitespace-nowrap px-1.5 py-1 text-center font-serif-book font-semibold tabular-nums text-[#45240D]'}>
                             {formatCycleDuration(row.cycleTimeSeconds)}
@@ -2770,7 +2994,12 @@ export function EvolutionPlannerView({
                                 : 'px-2 py-2 text-right font-serif-book font-bold tabular-nums text-[#2B1406]'
                             }
                           >
-                            {formatNumberLocale(row.totalWood, language)}
+                            {formatNumberLocale(
+                              isProfitMode && row.mainYieldTotal > 0
+                                ? row.mainYieldTotal
+                                : row.totalWood,
+                              language,
+                            )}
                           </td>
                         </tr>
                       );
@@ -2857,10 +3086,15 @@ export function EvolutionPlannerView({
                           </div>
                           <div className="shrink-0 text-right">
                             <div className="text-[9px] font-semibold uppercase tracking-wide text-[#6B421D]">
-                              {t.woodlands.totalWoodCol}
+                              {isProfitMode ? t.profitMode.woodlandsTotalGoalCol : t.woodlands.totalWoodCol}
                             </div>
                             <div className="font-serif-book text-sm font-bold tabular-nums text-[#2B1406]">
-                              {formatNumberLocale(row.totalWood, language)}
+                              {formatNumberLocale(
+                                isProfitMode && row.mainYieldTotal > 0
+                                  ? row.mainYieldTotal
+                                  : row.totalWood,
+                                language,
+                              )}
                             </div>
                           </div>
                         </div>
@@ -2873,10 +3107,19 @@ export function EvolutionPlannerView({
                           </div>
                           <div>
                             <div className="text-[9px] text-[#6B421D]">
-                              {renderPerCycleHeader(t.woodlands.woodPerCycleCol)}
+                              {renderPerCycleHeader(
+                                isProfitMode
+                                  ? t.profitMode.woodlandsQtyPerCycleCol
+                                  : t.woodlands.woodPerCycleCol,
+                              )}
                             </div>
                             <div className="font-serif-book font-bold tabular-nums text-[#2B1406]">
-                              {formatNumberLocale(row.woodPerCycle, language)}
+                              {formatNumberLocale(
+                                isProfitMode && row.mainYieldPerCycle > 0
+                                  ? row.mainYieldPerCycle
+                                  : row.woodPerCycle,
+                                language,
+                              )}
                             </div>
                           </div>
                           <div>
@@ -3039,7 +3282,11 @@ export function EvolutionPlannerView({
                       {t.mines.plotsCol}
                     </th>
                     <th className={isDesktop ? 'px-[0.26cqw] py-[0.26cqw] text-center font-bold' : 'px-1.5 py-1.5 text-center font-bold'}>
-                      {renderPerCycleHeader(t.mines.sandPerCycleCol)}
+                      {renderPerCycleHeader(
+                        isProfitMode
+                          ? t.profitMode.minesQtyPerCycleCol
+                          : t.mines.sandPerCycleCol,
+                      )}
                     </th>
                     <th className={isDesktop ? 'px-[0.26cqw] py-[0.3cqw] text-center font-bold' : 'px-1.5 py-1.5 text-center font-bold'}>
                       {t.mines.prodTimeCol}
@@ -3048,7 +3295,7 @@ export function EvolutionPlannerView({
                       {t.mines.cyclesCol}
                     </th>
                     <th className={isDesktop ? 'px-[0.42cqw] py-[0.3cqw] text-right font-bold' : 'px-2 py-1.5 text-right font-bold'}>
-                      {t.mines.totalSandCol}
+                      {isProfitMode ? t.profitMode.minesTotalGoalCol : t.mines.totalSandCol}
                     </th>
                   </tr>
                 </thead>
@@ -3154,7 +3401,12 @@ export function EvolutionPlannerView({
                             {row.plots}×
                           </td>
                           <td className={isDesktop ? 'px-[0.26cqw] py-1 text-center font-serif-book font-bold tabular-nums text-[#2B1406]' : 'px-1.5 py-1 text-center font-serif-book font-bold tabular-nums text-[#2B1406]'}>
-                            {formatNumberLocale(row.sandPerCycle, language)}
+                            {formatNumberLocale(
+                              isProfitMode && row.mainYieldPerCycle > 0
+                                ? row.mainYieldPerCycle
+                                : row.sandPerCycle,
+                              language,
+                            )}
                           </td>
                           <td className={isDesktop ? 'whitespace-nowrap px-[0.26cqw] py-1 text-center font-serif-book font-semibold tabular-nums text-[#45240D]' : 'whitespace-nowrap px-1.5 py-1 text-center font-serif-book font-semibold tabular-nums text-[#45240D]'}>
                             {formatCycleDuration(row.cycleTimeSeconds)}
@@ -3169,7 +3421,12 @@ export function EvolutionPlannerView({
                                 : 'px-2 py-2 text-right font-serif-book font-bold tabular-nums text-[#2B1406]'
                             }
                           >
-                            {formatNumberLocale(row.totalSand, language)}
+                            {formatNumberLocale(
+                              isProfitMode && row.mainYieldTotal > 0
+                                ? row.mainYieldTotal
+                                : row.totalSand,
+                              language,
+                            )}
                           </td>
                         </tr>
                       );
@@ -3256,10 +3513,15 @@ export function EvolutionPlannerView({
                           </div>
                           <div className="shrink-0 text-right">
                             <div className="text-[9px] font-semibold uppercase tracking-wide text-[#6B421D]">
-                              {t.mines.totalSandCol}
+                              {isProfitMode ? t.profitMode.minesTotalGoalCol : t.mines.totalSandCol}
                             </div>
                             <div className="font-serif-book text-sm font-bold tabular-nums text-[#2B1406]">
-                              {formatNumberLocale(row.totalSand, language)}
+                              {formatNumberLocale(
+                                isProfitMode && row.mainYieldTotal > 0
+                                  ? row.mainYieldTotal
+                                  : row.totalSand,
+                                language,
+                              )}
                             </div>
                           </div>
                         </div>
@@ -3272,10 +3534,19 @@ export function EvolutionPlannerView({
                           </div>
                           <div>
                             <div className="text-[9px] text-[#6B421D]">
-                              {renderPerCycleHeader(t.mines.sandPerCycleCol)}
+                              {renderPerCycleHeader(
+                                isProfitMode
+                                  ? t.profitMode.minesQtyPerCycleCol
+                                  : t.mines.sandPerCycleCol,
+                              )}
                             </div>
                             <div className="font-serif-book font-bold tabular-nums text-[#2B1406]">
-                              {formatNumberLocale(row.sandPerCycle, language)}
+                              {formatNumberLocale(
+                                isProfitMode && row.mainYieldPerCycle > 0
+                                  ? row.mainYieldPerCycle
+                                  : row.sandPerCycle,
+                                language,
+                              )}
                             </div>
                           </div>
                           <div>
@@ -3446,7 +3717,7 @@ export function EvolutionPlannerView({
                       {t.farmlands.cyclesCol}
                     </th>
                     <th className={isDesktop ? 'px-[0.42cqw] py-[0.3cqw] text-right font-bold' : 'px-2 py-1.5 text-right font-bold'}>
-                      {t.farmlands.totalNeededCol}
+                      {isProfitMode ? t.profitMode.farmlandsGoalCol : t.farmlands.totalNeededCol}
                     </th>
                   </tr>
                 </thead>
@@ -3654,7 +3925,7 @@ export function EvolutionPlannerView({
                           </div>
                           <div className="shrink-0 text-right">
                             <div className="text-[9px] font-semibold uppercase tracking-wide text-[#6B421D]">
-                              {t.farmlands.totalNeededCol}
+                              {isProfitMode ? t.profitMode.farmlandsGoalCol : t.farmlands.totalNeededCol}
                             </div>
                             <div className="font-serif-book text-sm font-bold tabular-nums text-[#2B1406]">
                               {formatNumberLocale(row.totalNeeded, language)}
@@ -4239,6 +4510,8 @@ export function EvolutionPlannerView({
             key="evolution-calc-overlay"
             variant="parchment-overlay"
             language={language}
+            subtitle={isProfitMode ? t.profitMode.calculatingStage(fromLevel) : undefined}
+            contextChips={isProfitMode ? [t.profitMode.stageLabel(fromLevel)] : undefined}
             progressRatio={
               solveProgress && solveProgress.total > 0
                 ? solveProgress.idx / solveProgress.total

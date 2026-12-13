@@ -12,6 +12,7 @@ import {
 import type { EvolutionStageResult } from './evolutionPlanner';
 import type { MachineOverrideMap, MachinePlanViewMode } from './machinePlanner';
 import type { JsSeasonCropLimits } from './preparedInput';
+import type { ObjectiveId } from '../i18n/translations';
 
 const STORAGE_KEY = 'homeland_forge_planner_cache_v1';
 const MAX_MEMORY_PLANS = 8;
@@ -260,21 +261,21 @@ export const ANIIPOD_CRAFT_OPTIONS: readonly HomeCraftOptionDef<AniipodChoiceId>
     facility: 'Aniipod Maker',
     facilityLevel: 1,
     minHomeLevel: 3,
-    iconUrl: '/assets/icons/ic_18be2385c03f61.webp',
+    iconUrl: './assets/icons/ic_18be2385c03f61.webp',
   },
   {
     id: 'aniipod_pro',
     facility: 'Aniipod Maker',
     facilityLevel: 2,
     minHomeLevel: 6,
-    iconUrl: '/assets/icons/ic_548456e8f1736d.webp',
+    iconUrl: './assets/icons/ic_548456e8f1736d.webp',
   },
   {
     id: 'aniipod_mega',
     facility: 'Aniipod Maker',
     facilityLevel: 3,
     minHomeLevel: 9,
-    iconUrl: '/assets/icons/ic_9437377abb5c9e.webp',
+    iconUrl: './assets/icons/ic_9437377abb5c9e.webp',
   },
 ] as const;
 
@@ -284,21 +285,21 @@ export const GROWTH_FRUIT_CRAFT_OPTIONS: readonly HomeCraftOptionDef<GrowthFruit
     facility: 'Dance Pad Polisher',
     facilityLevel: 1,
     minHomeLevel: 2,
-    iconUrl: '/assets/icons/ic_d41e92ba40e0a2.webp',
+    iconUrl: './assets/icons/ic_d41e92ba40e0a2.webp',
   },
   {
     id: 'growth_flower',
     facility: 'Dance Pad Polisher',
     facilityLevel: 2,
     minHomeLevel: 5,
-    iconUrl: '/assets/icons/ic_6055b23075a692.webp',
+    iconUrl: './assets/icons/ic_6055b23075a692.webp',
   },
   {
     id: 'growth_fruit',
     facility: 'Dance Pad Polisher',
     facilityLevel: 3,
     minHomeLevel: 7,
-    iconUrl: '/assets/icons/ic_1847eb23a2ea4d.webp',
+    iconUrl: './assets/icons/ic_1847eb23a2ea4d.webp',
   },
 ] as const;
 
@@ -465,6 +466,14 @@ function normalizePurchasedMap(
   return next;
 }
 
+export const DEFAULT_PROFIT_GOAL_COINS = 1_000_000;
+
+export function normalizeProfitGoalCoins(raw?: unknown): number {
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 1_000) return DEFAULT_PROFIT_GOAL_COINS;
+  return Math.min(999_999_999, Math.round(n));
+}
+
 export interface SavedEvolutionSettings {
   currentLevel: number;
   desiredLevel: number;
@@ -472,6 +481,7 @@ export interface SavedEvolutionSettings {
   woodlandOverride: number | null;
   mineOverride: number | null;
   ownedStock?: Record<string, number>;
+  profitGoalCoins?: number;
 }
 
 export function normalizeOwnedStock(
@@ -727,8 +737,8 @@ function normalizeAppSession(raw?: unknown): SavedAppSession | null {
   if (!raw || typeof raw !== 'object') return null;
   const obj = raw as Partial<SavedAppSession>;
   const view: SavedAppView =
-    obj.view === 'database_review' || obj.view === 'planner' || obj.view === 'home'
-      ? obj.view
+    obj.view === 'database_review' || obj.view === 'planner'
+      ? 'database_review'
       : 'home';
   const rawSection = obj.reviewSection;
   const reviewSection: SavedReviewSection =
@@ -818,6 +828,7 @@ function readStore(): PlannerCacheStore {
         ? {
             ...parsed.evolutionSettings,
             ownedStock: normalizeOwnedStock(parsed.evolutionSettings.ownedStock),
+            profitGoalCoins: normalizeProfitGoalCoins(parsed.evolutionSettings.profitGoalCoins),
           }
         : null,
       machineSettings: parsed.machineSettings ?? null,
@@ -897,7 +908,7 @@ function fnv1aHash(str: string): string {
 
 export function computeCatalogFingerprint(catalog: CatalogAdaptResult): string {
   const serializeItem = (it: CatalogAdaptResult['baseItems'][number]) =>
-    `${it.name}|${it.facility}|${it.facility_level}|${it.yield_amount}|${it.production_time}|${it.sell_value}|${it.cost ?? 0}|${it.sell_currency}|${it.season ? `${it.season.points}:${it.season.seed_cost}` : 0}|${it.workload ?? ''}|${it.environment ?? ''}|${it.byproduct ? `${it.byproduct[0]}:${it.byproduct[1]}` : ''}|${(it.raw_materials ?? []).join(',')}|${(it.required_amount ?? []).join(',')}`;
+    `${it.name}|${it.facility}|${it.facility_level}|${it.yield_amount}|${it.production_time}|${it.sell_value}|${it.cost ?? 0}|${it.sell_currency}|${it.season ? `${it.season.points}:${it.season.seed_cost}` : 0}|${it.workload ?? ''}|${it.environment ?? ''}|${it.module_requirement ? `${it.module_requirement[0]}:${it.module_requirement[1]}` : ''}|${it.byproduct ? `${it.byproduct[0]}:${it.byproduct[1]}` : ''}|${(it.raw_materials ?? []).join(',')}|${(it.required_amount ?? []).join(',')}`;
 
   const baseSig = catalog.baseItems.map(serializeItem).join(';');
   const seasonSig = catalog.seasonItems.map(serializeItem).join(';');
@@ -908,6 +919,7 @@ export function computeCatalogFingerprint(catalog: CatalogAdaptResult): string {
 export function buildEvolutionPlanSignature(params: {
   fromLevel: number;
   toLevel: number;
+  objective?: ObjectiveId;
   farmlandCountOverride: number | null;
   woodlandCountOverride: number | null;
   mineCountOverride: number | null;
@@ -924,6 +936,7 @@ export function buildEvolutionPlanSignature(params: {
   const {
     fromLevel,
     toLevel,
+    objective = 'upgrade_motorhome',
     farmlandCountOverride,
     woodlandCountOverride,
     mineCountOverride,
@@ -937,6 +950,7 @@ export function buildEvolutionPlanSignature(params: {
     foodEnergyKey = '0',
     catalogFingerprint,
   } = params;
+  const objSuffix = objective === 'accumulate_money' ? ':obj=money' : '';
   const reqSuffix = forcedItemSignature && forcedItemSignature !== '0' ? `:req=${forcedItemSignature}` : '';
   const stkSuffix = ownedStockSignature && ownedStockSignature !== '0' ? `:stk=${ownedStockSignature}` : '';
   const feSuffix = foodEnergyKey && foodEnergyKey !== '0' ? `:fe=${foodEnergyKey}` : '';
@@ -946,7 +960,7 @@ export function buildEvolutionPlanSignature(params: {
   const seasSuffix = seasonEnabled
     ? `:seas=1:${seasonCurrencyPerDay ?? DEFAULT_EVENT_DAILY_BUDGET}${plotPart}`
     : '';
-  return `evo:${fromLevel}->${toLevel}:f=${farmlandCountOverride !== null ? farmlandCountOverride : 'auto'}:w=${woodlandCountOverride !== null ? woodlandCountOverride : 'auto'}:m=${mineCountOverride !== null ? mineCountOverride : 'auto'}:pr=${purchasedSignature}:optL=${homeCraftSignature}${seasSuffix}${reqSuffix}${stkSuffix}${feSuffix}:cov2:${catalogFingerprint}`;
+  return `evo:${fromLevel}->${toLevel}:f=${farmlandCountOverride !== null ? farmlandCountOverride : 'auto'}:w=${woodlandCountOverride !== null ? woodlandCountOverride : 'auto'}:m=${mineCountOverride !== null ? mineCountOverride : 'auto'}:pr=${purchasedSignature}:optL=${homeCraftSignature}${objSuffix}${seasSuffix}${reqSuffix}${stkSuffix}${feSuffix}:cov3:${catalogFingerprint}`;
 }
 
 export function buildMachineOverridesSignature(overrides: MachineOverrideMap): string {
@@ -957,6 +971,7 @@ export function buildMachineOverridesSignature(overrides: MachineOverrideMap): s
 export function buildMachinePlanSignature(params: {
   fromLevel: number;
   toLevel: number;
+  objective?: ObjectiveId;
   maxAniimoLevel: number;
   includePersonalityBonus: boolean;
   seasonEnabled: boolean;
@@ -971,6 +986,7 @@ export function buildMachinePlanSignature(params: {
   const {
     fromLevel,
     toLevel,
+    objective = 'upgrade_motorhome',
     maxAniimoLevel,
     includePersonalityBonus,
     seasonEnabled,
@@ -982,6 +998,7 @@ export function buildMachinePlanSignature(params: {
     machineOverrides,
     catalogFingerprint,
   } = params;
+  const objSuffix = objective === 'accumulate_money' ? ':obj=money' : '';
   const reqSuffix = forcedItemSignature && forcedItemSignature !== '0' ? `:req=${forcedItemSignature}` : '';
   const plotPart = seasonPlotLimits
     ? `:${seasonPlotLimits.pinePlots}-${seasonPlotLimits.gingerPlots}-${seasonPlotLimits.cyclesPerDay}`
@@ -989,12 +1006,13 @@ export function buildMachinePlanSignature(params: {
   const seasVal = seasonEnabled
     ? `1:${seasonCurrencyPerDay ?? DEFAULT_EVENT_DAILY_BUDGET}${plotPart}`
     : '0';
-  return `mach:${fromLevel}->${toLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${reqSuffix}:cov2:${catalogFingerprint}`;
+  return `mach:${fromLevel}->${toLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${objSuffix}${reqSuffix}:cov3:${catalogFingerprint}`;
 }
 
 export function buildSynergyStageSignature(params: {
   atLevel: number;
   targetNextLevel: number;
+  objective?: ObjectiveId;
   maxAniimoLevel: number;
   includePersonalityBonus: boolean;
   seasonEnabled: boolean;
@@ -1009,6 +1027,7 @@ export function buildSynergyStageSignature(params: {
   const {
     atLevel,
     targetNextLevel,
+    objective = 'upgrade_motorhome',
     maxAniimoLevel,
     includePersonalityBonus,
     seasonEnabled,
@@ -1020,6 +1039,7 @@ export function buildSynergyStageSignature(params: {
     machineOverrides,
     catalogFingerprint,
   } = params;
+  const objSuffix = objective === 'accumulate_money' ? ':obj=money' : '';
   const reqSuffix = forcedItemSignature && forcedItemSignature !== '0' ? `:req=${forcedItemSignature}` : '';
   const plotPart = seasonPlotLimits
     ? `:${seasonPlotLimits.pinePlots}-${seasonPlotLimits.gingerPlots}-${seasonPlotLimits.cyclesPerDay}`
@@ -1027,7 +1047,7 @@ export function buildSynergyStageSignature(params: {
   const seasVal = seasonEnabled
     ? `1:${seasonCurrencyPerDay ?? DEFAULT_EVENT_DAILY_BUDGET}${plotPart}`
     : '0';
-  return `syn:${atLevel}->${targetNextLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${reqSuffix}:cov2:${catalogFingerprint}`;
+  return `syn:${atLevel}->${targetNextLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${objSuffix}${reqSuffix}:cov3:${catalogFingerprint}`;
 }
 
 export function loadEvolutionSettings(): SavedEvolutionSettings | null {
@@ -1036,14 +1056,17 @@ export function loadEvolutionSettings(): SavedEvolutionSettings | null {
   return {
     ...s,
     ownedStock: normalizeOwnedStock(s.ownedStock),
+    profitGoalCoins: normalizeProfitGoalCoins(s.profitGoalCoins),
   };
 }
 
 export function saveEvolutionSettings(settings: SavedEvolutionSettings): void {
   const store = readStore();
+  const prevGoal = store.evolutionSettings?.profitGoalCoins;
   const normalized: SavedEvolutionSettings = {
     ...settings,
     ownedStock: normalizeOwnedStock(settings.ownedStock),
+    profitGoalCoins: normalizeProfitGoalCoins(settings.profitGoalCoins ?? prevGoal),
   };
   persistStore({
     ...store,

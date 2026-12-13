@@ -484,21 +484,63 @@ export function DatabaseProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    async function load() {
-      const mirrorPromise = readBrowserMirror();
+    type CatalogStatePayload = {
+      live: BaselineBundle;
+      baseline: BaselineBundle;
+      auditStore: AuditOverlayState;
+      persistenceInfo?: PersistenceInfo;
+    };
+
+    async function fetchCatalogPayload(): Promise<{
+      payload: CatalogStatePayload;
+      fromStaticSnapshot: boolean;
+    }> {
       try {
         const res = await fetch('/api/database/state', {
           cache: 'no-store',
           credentials: 'same-origin',
           headers: { Accept: 'application/json' },
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await parseApiJson<{
-          live: BaselineBundle;
-          baseline: BaselineBundle;
-          auditStore: AuditOverlayState;
-          persistenceInfo?: PersistenceInfo;
-        }>(res);
+        if (res.ok) {
+          return {
+            payload: await parseApiJson<CatalogStatePayload>(res),
+            fromStaticSnapshot: false,
+          };
+        }
+      } catch {
+        // Fall back to bundled static snapshot on static hosts (e.g. Vercel)
+      }
+
+      try {
+        const staticRes = await fetch('/vault-state.json', {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+        if (staticRes.ok) {
+          return {
+            payload: await parseApiJson<CatalogStatePayload>(staticRes),
+            fromStaticSnapshot: true,
+          };
+        }
+      } catch {
+        // Fall through to embedded virtual module fallback
+      }
+
+      const mod = await import('virtual:static-vault-fallback');
+      if (mod?.default) {
+        return {
+          payload: unsealTransportEnvelope<CatalogStatePayload>(mod.default),
+          fromStaticSnapshot: true,
+        };
+      }
+
+      throw new Error('Catalog state unavailable from server and static snapshot.');
+    }
+
+    async function load() {
+      const mirrorPromise = readBrowserMirror();
+      try {
+        const { payload, fromStaticSnapshot } = await fetchCatalogPayload();
         const mirror = await mirrorPromise;
         if (!active) return;
 
@@ -573,50 +615,52 @@ export function DatabaseProvider({ children }: { children: React.ReactNode }) {
             setPersistenceInfo(payload.persistenceInfo);
           }
 
-          // Push restored browser edits back into the server JSON files automatically
-          void enqueueServerRequest(async () => {
-            try {
-              const pushRes = await fetch('/api/database/import', {
-                method: 'POST',
-                cache: 'no-store',
-                credentials: 'same-origin',
-                headers: {
-                  'Content-Type': 'application/json',
-                  Accept: 'application/json',
-                },
-                body: JSON.stringify({
-                  resolvedSnapshot: {
-                    items: mirror.items,
-                    recipes: mirror.recipes,
-                    facilities: mirror.facilities,
-                    events: mirror.events,
+          // Push restored browser edits back into the server JSON files automatically when backend is present
+          if (!fromStaticSnapshot) {
+            void enqueueServerRequest(async () => {
+              try {
+                const pushRes = await fetch('/api/database/import', {
+                  method: 'POST',
+                  cache: 'no-store',
+                  credentials: 'same-origin',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
                   },
-                  auditMeta: restoredOverlay.auditMeta,
-                  history: restoredOverlay.history,
-                }),
-              });
-              if (pushRes.ok) {
-                const pushed = await parseApiJson<{
-                  live: BaselineBundle;
-                  auditStore: AuditOverlayState;
-                }>(pushRes);
-                if (active) {
-                  syncLiveAndMirror({
-                    items: pushed.live.items || mirror.items,
-                    recipes: pushed.live.recipes || mirror.recipes,
-                    facilities: pushed.live.facilities || mirror.facilities,
-                    events: pushed.live.events || mirror.events,
-                    overlay: {
-                      ...emptyAuditStore(),
-                      ...(pushed.auditStore || restoredOverlay),
+                  body: JSON.stringify({
+                    resolvedSnapshot: {
+                      items: mirror.items,
+                      recipes: mirror.recipes,
+                      facilities: mirror.facilities,
+                      events: mirror.events,
                     },
-                  });
+                    auditMeta: restoredOverlay.auditMeta,
+                    history: restoredOverlay.history,
+                  }),
+                });
+                if (pushRes.ok) {
+                  const pushed = await parseApiJson<{
+                    live: BaselineBundle;
+                    auditStore: AuditOverlayState;
+                  }>(pushRes);
+                  if (active) {
+                    syncLiveAndMirror({
+                      items: pushed.live.items || mirror.items,
+                      recipes: pushed.live.recipes || mirror.recipes,
+                      facilities: pushed.live.facilities || mirror.facilities,
+                      events: pushed.live.events || mirror.events,
+                      overlay: {
+                        ...emptyAuditStore(),
+                        ...(pushed.auditStore || restoredOverlay),
+                      },
+                    });
+                  }
                 }
+              } catch (syncErr) {
+                console.warn('Background server re-sync from browser mirror failed:', syncErr);
               }
-            } catch (syncErr) {
-              console.warn('Background server re-sync from browser mirror failed:', syncErr);
-            }
-          });
+            });
+          }
         } else {
           const serverAlreadyMatchesMirror = Boolean(
             mirror &&
@@ -639,7 +683,7 @@ export function DatabaseProvider({ children }: { children: React.ReactNode }) {
           setLastSavedAt(payload.auditStore?.updatedAt || null);
           if (payload.persistenceInfo) {
             setPersistenceInfo(payload.persistenceInfo);
-            if (!payload.persistenceInfo.writable) {
+            if (!fromStaticSnapshot && !payload.persistenceInfo.writable) {
               setSaveError('Read-only source filesystem; saved locally in browser IndexedDB.');
             }
           }

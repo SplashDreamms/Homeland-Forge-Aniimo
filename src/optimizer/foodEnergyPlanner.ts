@@ -7,7 +7,7 @@ import { prepareInput, type JsSeasonCropLimits } from './preparedInput';
 
 export const MAX_FOOD_ENERGY_CRAFT_UNITS = 297;
 export const FOOD_ENERGY_ICON_URL =
-  '/assets/icons/ic_d08e26d9b94c18.webp';
+  './assets/icons/ic_d08e26d9b94c18.webp';
 
 export interface FoodEnergyIngredientNeed {
   id: string;

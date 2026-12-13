@@ -21,8 +21,11 @@ import {
 import { useDatabase } from '../../db/databaseStore';
 import { EVOLUTION_ITEM_PT_NAMES } from '../../i18n/evolutionTranslations';
 import { MACHINE_PLANNER_TRANSLATIONS } from '../../i18n/machinePlannerTranslations';
-import type { LanguageCode } from '../../i18n/translations';
-import { adaptCatalogForOptimizer } from '../../optimizer/catalogAdapter';
+import type { LanguageCode, ObjectiveId } from '../../i18n/translations';
+import {
+  adaptCatalogForOptimizer,
+  DEFAULT_ITEM_IMAGE_URLS,
+} from '../../optimizer/catalogAdapter';
 import {
   clampEvolutionLevels,
   type EvolutionStageResult,
@@ -108,6 +111,7 @@ import { PlannerCalculatingOverlay } from './PlannerCalculatingOverlay';
 
 interface MachinePlannerViewProps {
   language: LanguageCode;
+  objective?: ObjectiveId;
   onBackToHome?: () => void;
   isDesktop: boolean;
   backLabel?: string;
@@ -121,231 +125,7 @@ interface MachinePlannerViewProps {
 }
 
 export const FALLBACK_ITEM_ICONS: Record<string, string> = {
-  wood_block: '/assets/icons/ic_e00d4f2225844b.webp',
-  rough_lumber: '/assets/icons/ic_8d78ed24bf6d7d.webp',
-  standard_planks:
-    '/assets/icons/ic_01e4bc6aa28cbb.webp',
-  laminated_beams:
-    '/assets/icons/ic_889a49fb041238.webp',
-  densified_timber_component:
-    '/assets/icons/ic_aa8cccdb0d1a5d.webp',
-  faux_wood_frame:
-    '/assets/icons/ic_ea04e381db36e9.webp',
-  mineral_sand:
-    '/assets/icons/ic_efc89095e8259f.webp',
-  coarse_sifted_ore:
-    '/assets/icons/ic_12ec01e2325a5f.webp',
-  sintered_ore_brick:
-    '/assets/icons/ic_180ada339d7f31.webp',
-  refined_ore: '/assets/icons/ic_6c95a4cbc6d9de.webp',
-  microcrystalline_ore_plate:
-    '/assets/icons/ic_499d4574e20d89.webp',
-  ceramoclast_component:
-    '/assets/icons/ic_c1504300d0e66f.webp',
-  rice_vinegar:
-    '/assets/icons/ic_a5915f9ba8b16d.webp',
-  advanced_wind_chime:
-    '/assets/icons/ic_6491950f0f5292.webp',
-  ginseng_porridge:
-    '/assets/icons/ic_da006e6791e961.webp',
-  grape_candy:
-    '/assets/icons/ic_271095b468e20f.webp',
-  quick_fresh_water:
-    '/assets/icons/ic_96c8b89b3fbcc1.webp',
-  quick_deep_rock_spring_water:
-    '/assets/icons/ic_cc2638529ffb09.webp',
-  quick_rice:
-    '/assets/icons/ic_ef26a282c1893d.webp',
-  quick_lemon:
-    '/assets/icons/ic_1e87aa85e8fc86.webp',
-  quick_coconut:
-    '/assets/icons/ic_23f7ca0157d166.webp',
-  quick_strawberry:
-    '/assets/icons/ic_7d966c029213d5.webp',
-  premium_wheat:
-    '/assets/icons/ic_90be53f464cae7.webp',
-  coconut_cocoa:
-    '/assets/icons/ic_18978af2e2e186.webp',
-  advanced_gemstone_dust:
-    '/assets/icons/ic_f13eded20fcaa3.webp',
-  quick_bamboo:
-    '/assets/icons/ic_491c6c31afd4a8.webp',
-  quick_wheat:
-    '/assets/icons/ic_fc4c09200b624b.webp',
-  rose_shortbread:
-    '/assets/icons/ic_03d1f2b55564a9.webp',
-  premium_rose_freshener:
-    '/assets/icons/ic_a0da05e9ddf218.webp',
-  quick_well_water:
-    '/assets/icons/ic_460ed646510328.webp',
-  quick_potato:
-    '/assets/icons/ic_d89d3448408482.webp',
-  apple_candy:
-    '/assets/icons/ic_de499f6de711b8.webp',
-  potato_kvass:
-    '/assets/icons/ic_a9b5807489a85c.webp',
-  lotion:
-    '/assets/icons/ic_df348fbe8ef63d.webp',
-  strawberry_candy:
-    '/assets/icons/ic_5580702d3fc419.webp',
-  flowers_in_a_bottle:
-    '/assets/icons/ic_b49b8755765ed9.webp',
-  advanced_lemon_incense:
-    '/assets/icons/ic_a2d76beac9d42c.webp',
-  premium_sweet_rice_wine:
-    '/assets/icons/ic_2fde0173381238.webp',
-  ginseng_water:
-    '/assets/icons/ic_ecd45f80b98a87.webp',
-  orange_flower_rice_drink:
-    '/assets/icons/ic_99befce9011ef9.webp',
-  maple_sugar_chunk:
-    '/assets/icons/ic_1cf0bedd443529.webp',
-  quick_maple_syrup:
-    '/assets/icons/ic_06f5a4ded37aaf.webp',
-  coconut_cookie:
-    '/assets/icons/ic_1a89b21c35818b.webp',
-  maple_candy_star:
-    '/assets/icons/ic_59b3fb63a416cf.webp',
-  candied_strawberries:
-    '/assets/icons/ic_5402e8b225db47.webp',
-  cranberry_juice:
-    '/assets/icons/ic_e15c0bc8ef276e.webp',
-  natural_mineral_spring_water:
-    '/assets/icons/ic_c8bc8f9b0ce7d6.webp',
-  quick_natural_mineral_spring_water:
-    '/assets/icons/ic_963271b091b06b.webp',
-  quick_natural_mineral_water:
-    '/assets/icons/ic_963271b091b06b.webp',
-  premium_soap:
-    '/assets/icons/ic_862b9d501e0907.webp',
-  coconut_cooler:
-    '/assets/icons/ic_d8eeec7d7c692e.webp',
-  premium_river_washed_stones:
-    '/assets/icons/ic_5580a35cce639d.webp',
-  maple_candy_roasted_potatoes:
-    '/assets/icons/ic_3be30479febde7.webp',
-  special_potato:
-    '/assets/icons/ic_3c418cfc0ed70b.webp',
-  strawberry_cream_puff:
-    '/assets/icons/ic_4e66e4d5ed5beb.webp',
-  coconut_milk_lotion:
-    '/assets/icons/ic_cd2af5b6a081b0.webp',
-  snowmelt_cold_spring:
-    '/assets/icons/ic_851dc74222e7cc.webp',
-  quick_snowmelt_cold_spring:
-    '/assets/icons/ic_0c602f268f8ba6.webp',
-  agave_fiber:
-    '/assets/icons/ic_442db48307d7da.webp',
-  dried_orange_flower:
-    '/assets/icons/ic_9a4489141a0996.webp',
-  orange_flower_skin_balm:
-    '/assets/icons/ic_dbc0b5239a6903.webp',
-  gold_speck_cap:
-    '/assets/icons/ic_17e399d1050079.webp',
-  gold_dust:
-    '/assets/icons/ic_f295dbecd38f30.webp',
-  gold_dust_sachet:
-    '/assets/icons/ic_10cff9280227d5.webp',
-  potato_starch:
-    '/assets/icons/ic_2a749478e57d4c.webp',
-  shredded_coconut_cake:
-    '/assets/icons/ic_03bc0d089cb6a0.webp',
-  cranberry_soft_cake:
-    '/assets/icons/ic_52939734acec54.webp',
-  sorghum:
-    '/assets/icons/ic_15060b576d3db4.webp',
-  sorghum_fermented_mash:
-    '/assets/icons/ic_02293cc1afea4f.webp',
-  flower_bread:
-    '/assets/icons/ic_d716e937208c2d.webp',
-  ice_pine:
-    '/assets/icons/ic_18a4acbb83a24d.webp',
-  little_ginger:
-    '/assets/icons/ic_9dfceaf7723ba3.webp',
-  frutas_sino_de_gelo:
-    '/assets/icons/ic_8830ea3ae30c2f.webp',
-  pine_needle_ginger_candy:
-    '/assets/icons/ic_7e1e80e4bb2c3f.webp',
-  pine_needle_ginger_tea:
-    '/assets/icons/ic_b38bacb4a444e1.webp',
-  pine_needle_wreath:
-    '/assets/icons/ic_d5fcf4833f052b.webp',
-  cedarwood_incense:
-    '/assets/icons/ic_ed52a3f84814a5.webp',
-  gingerbread_base:
-    '/assets/icons/ic_01776f218c93a7.webp',
-  pine_needle_gingerbread_house:
-    '/assets/icons/ic_5b27cf2a5d4b02.webp',
-  pine_needle_dye:
-    '/assets/icons/ic_a88bdd0ca3a32c.webp',
-  pine_needle_coaster:
-    '/assets/icons/ic_94d9e94e6f09d9.webp',
-  ginger_dye:
-    '/assets/icons/ic_ca738e27f17a79.webp',
-  gingerbread_man_stocking:
-    '/assets/icons/ic_c81d0d84f894a3.webp',
-  gingerbread_man:
-    '/assets/icons/ic_ca861d2eadd22a.webp',
-  ginger_yellow_scarf:
-    '/assets/icons/ic_78d9e7fff82d29.webp',
-  starfruit:
-    '/assets/icons/ic_ddd9dfc47cf482.webp',
-  honey:
-    '/assets/icons/ic_f2c4aa38cf6b24.webp',
-  honey_balm:
-    '/assets/icons/ic_6ca4a1e21ca8d3.webp',
-  shimmering_conch_shards:
-    '/assets/icons/ic_d9dc76e71b1a99.webp',
-  quick_shimmering_conch_shards:
-    '/assets/icons/ic_88fd25b1854c24.webp',
-  shimmering_conch_sand:
-    '/assets/icons/ic_7fa6c8bbeaae71.webp',
-  shimmering_conch_powder:
-    '/assets/icons/ic_83718acee347e6.webp',
-  sorghum_flour:
-    '/assets/icons/ic_01b04eae1c8a8c.webp',
-  silver_ore:
-    '/assets/icons/ic_4cb963d15973e5.webp',
-  bright_silver_powder:
-    '/assets/icons/ic_8f7ded3d472eda.webp',
-  coffee_fruit:
-    '/assets/icons/ic_eb2155a15d96f2.webp',
-  coffee_beans:
-    '/assets/icons/ic_797f10196c6d18.webp',
-  ground_coffee:
-    '/assets/icons/ic_998191dae16640.webp',
-  sisal_plush_mat:
-    '/assets/icons/ic_72c0998a1bd205.webp',
-  shimmering_conch_shawl:
-    '/assets/icons/ic_5c6ad4ff751c20.webp',
-  premium_shimmering_conch_shawl:
-    '/assets/icons/ic_6561330506797b.webp',
-  shimmering_conch_cushion:
-    '/assets/icons/ic_37d70eec216774.webp',
-  hot_cocoa:
-    '/assets/icons/ic_2957e645f63280.webp',
-  orange_flower_dew:
-    '/assets/icons/ic_297ae94322809b.webp',
-  agave_drink:
-    '/assets/icons/ic_2f9feb1ff38880.webp',
-  red_sorghum_rice_drink:
-    '/assets/icons/ic_431b1d8293abbb.webp',
-  sweet_cone:
-    '/assets/icons/ic_6690afd3015290.webp',
-  quick_sweet_cone:
-    '/assets/icons/ic_8951c3ef40b636.webp',
-  sugar_core_sweet_cone:
-    '/assets/icons/ic_a1c5c0764666a0.webp',
-  cocoa_sweet_cone:
-    '/assets/icons/ic_27dafd74702da9.webp',
-  mixed_perfume:
-    '/assets/icons/ic_bb2bafd1eeb52e.webp',
-  premium_mixed_perfume:
-    '/assets/icons/ic_87a4f714d962ae.webp',
-  candied_orange_flower:
-    '/assets/icons/ic_9b7bb9555798c7.webp',
-  quick_petals:
-    '/assets/icons/ic_bf7ee6f6b1f692.webp',
+  ...DEFAULT_ITEM_IMAGE_URLS,
 };
 
 function getLocale(language: LanguageCode): string {
@@ -391,6 +171,7 @@ function resolveProductName(
 
 export function MachinePlannerView({
   language,
+  objective = 'upgrade_motorhome',
   isDesktop,
   initialCurrentLevel,
   currentLevel: currentLevelProp,
@@ -402,20 +183,25 @@ export function MachinePlannerView({
 }: MachinePlannerViewProps) {
   const db = useDatabase();
   const t = MACHINE_PLANNER_TRANSLATIONS[language];
+  const isProfitMode = objective === 'accumulate_money';
 
   const [initialSaved] = useState(() => loadMachineSettings());
 
   const resolvedInitialFrom = (() => {
+    const maxFrom = isProfitMode ? MAX_HOME_LEVEL : MAX_HOME_LEVEL - 1;
     if (typeof initialCurrentLevel === 'number' && Number.isFinite(initialCurrentLevel)) {
-      return Math.max(1, Math.min(MAX_HOME_LEVEL - 1, Math.round(initialCurrentLevel)));
+      return Math.max(1, Math.min(maxFrom, Math.round(initialCurrentLevel)));
     }
     if (initialSaved && Number.isFinite(initialSaved.currentLevel)) {
-      return Math.max(1, Math.min(MAX_HOME_LEVEL - 1, Math.round(initialSaved.currentLevel)));
+      return Math.max(1, Math.min(maxFrom, Math.round(initialSaved.currentLevel)));
     }
     return 10;
   })();
 
   const resolvedInitialTo = (() => {
+    if (isProfitMode) {
+      return resolvedInitialFrom + 1;
+    }
     if (
       initialSaved &&
       Number.isFinite(initialSaved.desiredLevel) &&
@@ -567,12 +353,12 @@ export function MachinePlannerView({
   }, [db.items]);
 
   const { fromLevel, toLevel } = useMemo(
-    () => clampEvolutionLevels(currentLevel, desiredLevel),
-    [currentLevel, desiredLevel],
+    () => clampEvolutionLevels(currentLevel, desiredLevel, objective),
+    [currentLevel, desiredLevel, objective],
   );
   const seasonEnabled =
-    (eventPrefs.enabled || Boolean(initialSaved?.seasonEnabled)) &&
-    toLevel > EVENT_MIN_HOME_LEVEL;
+    eventPrefs.enabled &&
+    (isProfitMode ? fromLevel >= EVENT_MIN_HOME_LEVEL : toLevel > EVENT_MIN_HOME_LEVEL);
 
   const excludedRecipes = useMemo(
     () => getExcludedSpecialRecipeIds(purchasedRecipes),
@@ -590,7 +376,7 @@ export function MachinePlannerView({
     if (db.loading) return [];
     return resolveAutoStarWishRequiredItems({
       homeLevel: fromLevel,
-      desiredHomeLevel: toLevel,
+      desiredHomeLevel: isProfitMode ? fromLevel : toLevel,
       catalog,
       dbItems: db.items,
       dbRecipes: db.recipes,
@@ -602,6 +388,7 @@ export function MachinePlannerView({
   }, [
     db.loading,
     fromLevel,
+    isProfitMode,
     toLevel,
     catalog,
     db.items,
@@ -623,6 +410,7 @@ export function MachinePlannerView({
   const planSignature = useMemo(
     () =>
       buildMachinePlanSignature({
+        objective,
         fromLevel,
         toLevel,
         maxAniimoLevel,
@@ -637,6 +425,7 @@ export function MachinePlannerView({
         catalogFingerprint,
       }),
     [
+      objective,
       fromLevel,
       toLevel,
       maxAniimoLevel,
@@ -661,7 +450,7 @@ export function MachinePlannerView({
   useEffect(() => {
     saveMachineSettings({
       currentLevel: fromLevel,
-      desiredLevel: toLevel,
+      desiredLevel: isProfitMode ? (initialSaved?.desiredLevel ?? Math.min(MAX_HOME_LEVEL, fromLevel + 1)) : toLevel,
       maxAniimoLevel,
       includePersonalityBonus,
       viewMode,
@@ -675,6 +464,8 @@ export function MachinePlannerView({
     });
   }, [
     fromLevel,
+    isProfitMode,
+    initialSaved?.desiredLevel,
     toLevel,
     maxAniimoLevel,
     includePersonalityBonus,
@@ -724,6 +515,7 @@ export function MachinePlannerView({
           toLevel,
           buildInput: (lvl, stock) =>
             buildMachineStagePlanInput({
+              objective,
               atLevel: lvl,
               targetNextLevel: lvl + 1,
               stock,
@@ -757,6 +549,7 @@ export function MachinePlannerView({
 
         for (let lvl = fromLevel; lvl < toLevel; lvl++) {
           const synInp = buildMachineStagePlanInput({
+            objective,
             atLevel: lvl,
             targetNextLevel: lvl + 1,
             stock: [],
@@ -775,6 +568,7 @@ export function MachinePlannerView({
           const res = stageMemo.get(canonicalStageKey(synInp));
           if (res) {
             const synSig = buildSynergyStageSignature({
+              objective,
               atLevel: lvl,
               targetNextLevel: lvl + 1,
               maxAniimoLevel,
@@ -813,6 +607,7 @@ export function MachinePlannerView({
     [
       db.loading,
       planSignature,
+      objective,
       fromLevel,
       toLevel,
       maxAniimoLevel,
@@ -867,6 +662,8 @@ export function MachinePlannerView({
       summarizeMachinePlan({
         stages: stageResults,
         catalog,
+        objective,
+        horizonSeconds: isProfitMode ? 86400 : undefined,
         currentLevel: fromLevel,
         desiredLevel: toLevel,
         maxAniimoLevel,
@@ -878,6 +675,8 @@ export function MachinePlannerView({
     [
       stageResults,
       catalog,
+      objective,
+      isProfitMode,
       fromLevel,
       toLevel,
       maxAniimoLevel,
@@ -1577,7 +1376,7 @@ export function MachinePlannerView({
             />
           }
           title={t.headerTitle}
-          subtitle={t.headerSubtitle}
+          subtitle={isProfitMode ? t.profitHeaderSubtitle : t.headerSubtitle}
         />
       </header>
 
@@ -2176,6 +1975,11 @@ export function MachinePlannerView({
                             </span>
                           ) : row.profitUntilGoal !== null ? (
                             <div className="font-serif-book text-sm font-bold text-[#1D4B22]">
+                              {isProfitMode && (
+                                <span className="mr-1 text-[10px] font-semibold text-[#6B421D]">
+                                  24h:
+                                </span>
+                              )}
                               {formatCoins(row.profitUntilGoal, language)}
                             </div>
                           ) : (
@@ -2376,7 +2180,7 @@ export function MachinePlannerView({
                     rowSpan={2}
                     className="border-b border-[#AA7B3B]/55 px-2.5 py-1.5 text-right align-middle font-serif-book text-[11px] font-bold text-[#381B08]"
                   >
-                    {t.table.profitUntilCol(toLevel)}
+                    {isProfitMode ? t.table.profit24hCol : t.table.profitUntilCol(toLevel)}
                   </th>
                 </tr>
 
@@ -3100,6 +2904,12 @@ export function MachinePlannerView({
             key="machine-calc-overlay"
             variant="parchment-overlay"
             language={language}
+            subtitle={isProfitMode ? t.summaryBar.calculatingProfitStage(fromLevel) : undefined}
+            contextChips={
+              isProfitMode
+                ? [language === 'pt-BR' ? `Motorhome Nv. ${fromLevel}` : `Motorhome Lv. ${fromLevel}`]
+                : undefined
+            }
             progressRatio={
               solveProgress && solveProgress.total > 0
                 ? solveProgress.idx / solveProgress.total

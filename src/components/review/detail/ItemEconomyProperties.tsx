@@ -130,7 +130,7 @@ export function ItemEconomyProperties({
               {editingEco ? (
                 <div className="mt-[0.25cqw] flex items-center gap-[0.65cqw]">
                   <img
-                    src="/assets/icons/ic_dfba500533699d.webp"
+                    src="./assets/icons/ic_dfba500533699d.webp"
                     alt=""
                     className="h-[4.0cqw] w-[4.0cqw] shrink-0 object-contain"
                   />
@@ -152,7 +152,7 @@ export function ItemEconomyProperties({
               ) : sellPrice != null ? (
                 <div className="mt-[0.25cqw] flex items-center gap-[0.7cqw]">
                   <img
-                    src="/assets/icons/ic_dfba500533699d.webp"
+                    src="./assets/icons/ic_dfba500533699d.webp"
                     alt=""
                     className="h-[5.4cqw] w-[5.4cqw] shrink-0 object-contain"
                   />

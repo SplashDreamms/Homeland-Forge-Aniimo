@@ -446,7 +446,7 @@ export function HomeCraftSelector({
           lockHint={`${t.aniipodsLockedNotice.prefix}${aniipodLockHint}${t.aniipodsLockedNotice.suffix}`}
           selectHint={t.craftSelectHint}
           leadIconId="aniipod"
-          leadIconUrl="/assets/icons/ic_9f1730ca23e5da.webp"
+          leadIconUrl="./assets/icons/ic_9f1730ca23e5da.webp"
           options={ANIIPOD_CRAFT_OPTIONS}
           enabled={value.craftAniipods}
           selectedIds={value.aniipods}
@@ -463,7 +463,7 @@ export function HomeCraftSelector({
           lockHint={`${t.growthFruitsLockedNotice.prefix}${growthLockHint}${t.growthFruitsLockedNotice.suffix}`}
           selectHint={t.craftSelectHint}
           leadIconId="growth_fruit"
-          leadIconUrl="/assets/icons/ic_3b127c7fe48aea.webp"
+          leadIconUrl="./assets/icons/ic_3b127c7fe48aea.webp"
           options={GROWTH_FRUIT_CRAFT_OPTIONS}
           enabled={value.craftGrowthFruits}
           selectedIds={value.growthFruits}

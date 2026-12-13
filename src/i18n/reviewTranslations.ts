@@ -13,6 +13,7 @@ export interface ReviewTranslationBundle {
     facilities: string;
     pending: string;
     evolution: string;
+    profitRoute: string;
     machines: string;
     synergyMap: string;
     forcedItems: string;
@@ -383,6 +384,7 @@ export const REVIEW_TRANSLATIONS: Record<LanguageCode, ReviewTranslationBundle> 
       facilities: 'Facilities Catalog',
       pending: 'Pending & Events',
       evolution: 'Evolution Route',
+      profitRoute: 'Profit Route',
       machines: 'Production Hub',
       synergyMap: 'Climate Map',
       forcedItems: 'Goals & Events',
@@ -777,6 +779,7 @@ export const REVIEW_TRANSLATIONS: Record<LanguageCode, ReviewTranslationBundle> 
       facilities: 'Catálogo de Instalações',
       pending: 'Pendências e Eventos',
       evolution: 'Rota de Evolução',
+      profitRoute: 'Rota de Lucro',
       machines: 'Central de Produção',
       synergyMap: 'Mapa de Climas',
       forcedItems: 'Metas & Eventos',

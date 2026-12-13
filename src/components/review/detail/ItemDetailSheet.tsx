@@ -18,7 +18,7 @@ import { ItemUsedInRecipes } from './ItemUsedInRecipes';
 import { SaveChangesButton } from './SaveChangesButton';
 import { getLocalizedText } from './types';
 
-const SHEET_TEMPLATE_SRC = '/assets/aistudio/image_bc38b7ae.webp';
+const SHEET_TEMPLATE_SRC = './assets/aistudio/image_bc38b7ae.webp';
 
 export interface UsedInRecipeRow {
   recipe: RecipeRecord;

@@ -41,7 +41,7 @@ export function AbilityElementIcon({
     case 'Ice':
       return (
         <img
-          src="/assets/icons/ic_7def2724d67456.webp"
+          src="./assets/icons/ic_7def2724d67456.webp"
           alt="Gelo"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -50,7 +50,7 @@ export function AbilityElementIcon({
     case 'Light':
       return (
         <img
-          src="/assets/icons/ic_ce492a3783bfc0.webp"
+          src="./assets/icons/ic_ce492a3783bfc0.webp"
           alt="Luz"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -59,7 +59,7 @@ export function AbilityElementIcon({
     case 'Fire':
       return (
         <img
-          src="/assets/icons/ic_94e134d7081d08.webp"
+          src="./assets/icons/ic_94e134d7081d08.webp"
           alt="Fogo"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -68,7 +68,7 @@ export function AbilityElementIcon({
     case 'Dark':
       return (
         <img
-          src="/assets/icons/ic_2fadea8ca664e1.webp"
+          src="./assets/icons/ic_2fadea8ca664e1.webp"
           alt="Sombra"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -77,7 +77,7 @@ export function AbilityElementIcon({
     case 'Lightning':
       return (
         <img
-          src="/assets/icons/ic_268beb2c7c16e3.webp"
+          src="./assets/icons/ic_268beb2c7c16e3.webp"
           alt="Raio"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -86,7 +86,7 @@ export function AbilityElementIcon({
     case 'Wind':
       return (
         <img
-          src="/assets/icons/ic_1e0c62d9249902.webp"
+          src="./assets/icons/ic_1e0c62d9249902.webp"
           alt="Vento"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -95,7 +95,7 @@ export function AbilityElementIcon({
     case 'Earth':
       return (
         <img
-          src="/assets/icons/ic_c8e17aca728ef5.webp"
+          src="./assets/icons/ic_c8e17aca728ef5.webp"
           alt="Terra"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -104,7 +104,7 @@ export function AbilityElementIcon({
     case 'Water':
       return (
         <img
-          src="/assets/icons/ic_f1624d510abc08.webp"
+          src="./assets/icons/ic_f1624d510abc08.webp"
           alt="Água"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -113,7 +113,7 @@ export function AbilityElementIcon({
     case 'Grass':
       return (
         <img
-          src="/assets/icons/ic_0a6d8017bde14a.webp"
+          src="./assets/icons/ic_0a6d8017bde14a.webp"
           alt="Planta"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -122,7 +122,7 @@ export function AbilityElementIcon({
     case 'Perfumery':
       return (
         <img
-          src="/assets/icons/ic_941115d54ab8de.webp"
+          src="./assets/icons/ic_941115d54ab8de.webp"
           alt="Perfumaria"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -131,7 +131,7 @@ export function AbilityElementIcon({
     case 'Leisure':
       return (
         <img
-          src="/assets/icons/ic_af6fe738224c5c.webp"
+          src="./assets/icons/ic_af6fe738224c5c.webp"
           alt="Lazer"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -141,7 +141,7 @@ export function AbilityElementIcon({
     default:
       return (
         <img
-          src="/assets/icons/ic_d3eeec9ad2ca67.webp"
+          src="./assets/icons/ic_d3eeec9ad2ca67.webp"
           alt="Artesanato"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} ${spriteToneClass} object-contain`}
@@ -360,7 +360,7 @@ export function MachineIllustrationIcon({
     case 'Jukebox Dryer':
       return (
         <img
-          src="/assets/icons/ic_9ad2436d43db68.webp"
+          src="./assets/icons/ic_9ad2436d43db68.webp"
           alt="Secadora Jukebox"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -369,7 +369,7 @@ export function MachineIllustrationIcon({
     case 'Blazing Stove':
       return (
         <img
-          src="/assets/icons/ic_e5c05caf4e3f28.webp"
+          src="./assets/icons/ic_e5c05caf4e3f28.webp"
           alt="Fogão de Brasa"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -378,7 +378,7 @@ export function MachineIllustrationIcon({
     case 'Mine':
       return (
         <img
-          src="/assets/icons/ic_41e05fe71b2b59.webp"
+          src="./assets/icons/ic_41e05fe71b2b59.webp"
           alt="Mina"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -387,7 +387,7 @@ export function MachineIllustrationIcon({
     case 'Crafting Table':
       return (
         <img
-          src="/assets/icons/ic_0b86aad93a192e.webp"
+          src="./assets/icons/ic_0b86aad93a192e.webp"
           alt="Mesa de Criação"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -396,7 +396,7 @@ export function MachineIllustrationIcon({
     case 'Tidewhisper Sandcastle':
       return (
         <img
-          src="/assets/icons/ic_3b7dae86c51ec9.webp"
+          src="./assets/icons/ic_3b7dae86c51ec9.webp"
           alt="Castelo de Areia"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -405,7 +405,7 @@ export function MachineIllustrationIcon({
     case 'Dewy House':
       return (
         <img
-          src="/assets/icons/ic_371455a845d606.webp"
+          src="./assets/icons/ic_371455a845d606.webp"
           alt="Casa Orvalhada"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -414,7 +414,7 @@ export function MachineIllustrationIcon({
     case 'Carousel Mill':
       return (
         <img
-          src="/assets/icons/ic_9f625c2ba321fe.webp"
+          src="./assets/icons/ic_9f625c2ba321fe.webp"
           alt="Moinho de Carrol"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -423,7 +423,7 @@ export function MachineIllustrationIcon({
     case 'Floral Windmill':
       return (
         <img
-          src="/assets/icons/ic_4387637a32419a.webp"
+          src="./assets/icons/ic_4387637a32419a.webp"
           alt="Moinho de Vento Floral"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -432,7 +432,7 @@ export function MachineIllustrationIcon({
     case 'Joy Wheel Loom':
       return (
         <img
-          src="/assets/icons/ic_b2adfda03fc7ae.webp"
+          src="./assets/icons/ic_b2adfda03fc7ae.webp"
           alt="Tear Roda-Gigante"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -441,7 +441,7 @@ export function MachineIllustrationIcon({
     case 'Claw Game Cooker':
       return (
         <img
-          src="/assets/icons/ic_d0772d7129fde4.webp"
+          src="./assets/icons/ic_d0772d7129fde4.webp"
           alt="Máquina de Garra Gurmê"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -450,7 +450,7 @@ export function MachineIllustrationIcon({
     case 'Simmering Pot':
       return (
         <img
-          src="/assets/icons/ic_49c62ab15adc03.webp"
+          src="./assets/icons/ic_49c62ab15adc03.webp"
           alt="Panela de Cozimento"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -459,7 +459,7 @@ export function MachineIllustrationIcon({
     case 'Phonolfactory Table':
       return (
         <img
-          src="/assets/icons/ic_746cf718b5b520.webp"
+          src="./assets/icons/ic_746cf718b5b520.webp"
           alt="Mesa Fonolfatória"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -468,7 +468,7 @@ export function MachineIllustrationIcon({
     case 'Bouncy Brew Keg':
       return (
         <img
-          src="/assets/icons/ic_41aba9b9caa004.webp"
+          src="./assets/icons/ic_41aba9b9caa004.webp"
           alt="Saltibarril"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -477,7 +477,7 @@ export function MachineIllustrationIcon({
     case 'Pickling Jar':
       return (
         <img
-          src="/assets/icons/ic_d20700bedb2733.webp"
+          src="./assets/icons/ic_d20700bedb2733.webp"
           alt="Pote de Conserva"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -486,7 +486,7 @@ export function MachineIllustrationIcon({
     case 'Well':
       return (
         <img
-          src="/assets/icons/ic_33db35a68b91b0.webp"
+          src="./assets/icons/ic_33db35a68b91b0.webp"
           alt="Poço"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -495,7 +495,7 @@ export function MachineIllustrationIcon({
     case 'Nimbus Bed':
       return (
         <img
-          src="/assets/icons/ic_750633811fa793.webp"
+          src="./assets/icons/ic_750633811fa793.webp"
           alt="Cama Nimbo"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -504,7 +504,7 @@ export function MachineIllustrationIcon({
     case 'Starfall Hammock':
       return (
         <img
-          src="/assets/icons/ic_2b9869bfe5d972.webp"
+          src="./assets/icons/ic_2b9869bfe5d972.webp"
           alt="Rede Quedestrela"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -513,7 +513,7 @@ export function MachineIllustrationIcon({
     case 'Woodworking Bench':
       return (
         <img
-          src="/assets/icons/ic_50ce067de2404a.webp"
+          src="./assets/icons/ic_50ce067de2404a.webp"
           alt="Banca de Marcenaria"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -522,7 +522,7 @@ export function MachineIllustrationIcon({
     case 'Chimney Kiln':
       return (
         <img
-          src="/assets/icons/ic_b1feb0fbf8b61d.webp"
+          src="./assets/icons/ic_b1feb0fbf8b61d.webp"
           alt="Forno com Chaminé"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -531,7 +531,7 @@ export function MachineIllustrationIcon({
     case 'Dance Pad Polisher':
       return (
         <img
-          src="/assets/icons/ic_3b127c7fe48aea.webp"
+          src="./assets/icons/ic_3b127c7fe48aea.webp"
           alt="Jogo de Dança Lapidador"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -540,7 +540,7 @@ export function MachineIllustrationIcon({
     case 'Aniipod Maker':
       return (
         <img
-          src="/assets/icons/ic_9f1730ca23e5da.webp"
+          src="./assets/icons/ic_9f1730ca23e5da.webp"
           alt="Fábrica de Aniicápsulas"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -549,7 +549,7 @@ export function MachineIllustrationIcon({
     case 'Farmland':
       return (
         <img
-          src="/assets/icons/ic_73dfb47395ed09.webp"
+          src="./assets/icons/ic_73dfb47395ed09.webp"
           alt="Fazenda"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -558,7 +558,7 @@ export function MachineIllustrationIcon({
     case 'Woodland':
       return (
         <img
-          src="/assets/icons/ic_90bb8bc15ad0bf.webp"
+          src="./assets/icons/ic_90bb8bc15ad0bf.webp"
           alt="Bosque"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -567,7 +567,7 @@ export function MachineIllustrationIcon({
     case 'Heat Furnace':
       return (
         <img
-          src="/assets/icons/ic_5a8bbcdfd0685e.webp"
+          src="./assets/icons/ic_5a8bbcdfd0685e.webp"
           alt="Forno de Calor"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -576,7 +576,7 @@ export function MachineIllustrationIcon({
     case 'Cooling Unit':
       return (
         <img
-          src="/assets/icons/ic_16df7320224773.webp"
+          src="./assets/icons/ic_16df7320224773.webp"
           alt="Resfriador"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}
@@ -585,7 +585,7 @@ export function MachineIllustrationIcon({
     case 'Sunlamp':
       return (
         <img
-          src="/assets/icons/ic_03f960c205c4b2.webp"
+          src="./assets/icons/ic_03f960c205c4b2.webp"
           alt="Lâmpada Solar"
           referrerPolicy="no-referrer"
           className={`${className ?? ''} object-contain`}

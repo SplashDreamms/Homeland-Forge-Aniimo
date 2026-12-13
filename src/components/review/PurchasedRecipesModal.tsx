@@ -138,21 +138,21 @@ const ADVICE_HIGHLIGHT_TERMS = [
 
 export const PURCHASED_RECIPE_ICON_URLS: Partial<Record<PurchasedRecipeId, string>> = {
   rose_shortbread:
-    '/assets/icons/ic_03d1f2b55564a9.webp',
+    './assets/icons/ic_03d1f2b55564a9.webp',
   potato_kvass:
-    '/assets/icons/ic_a9b5807489a85c.webp',
+    './assets/icons/ic_a9b5807489a85c.webp',
   ginseng_porridge:
-    '/assets/icons/ic_da006e6791e961.webp',
+    './assets/icons/ic_da006e6791e961.webp',
   strawberry_candy:
-    '/assets/icons/ic_5580702d3fc419.webp',
+    './assets/icons/ic_5580702d3fc419.webp',
   flowers_in_a_bottle:
-    '/assets/icons/ic_b49b8755765ed9.webp',
+    './assets/icons/ic_b49b8755765ed9.webp',
   lotion:
-    '/assets/icons/ic_df348fbe8ef63d.webp',
+    './assets/icons/ic_df348fbe8ef63d.webp',
   orange_flower_rice_drink:
-    '/assets/icons/ic_99befce9011ef9.webp',
+    './assets/icons/ic_99befce9011ef9.webp',
   honey_coffee_bread:
-    '/assets/icons/ic_0af27d28e5bf16.webp',
+    './assets/icons/ic_0af27d28e5bf16.webp',
 };
 
 interface PurchasedRecipesModalProps {

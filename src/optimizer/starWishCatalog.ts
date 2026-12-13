@@ -284,7 +284,7 @@ function buildTreeCards(treeId: StarWishTreeId): StarWishCardTemplate[] {
       },
       linkedItemId: null,
       defaultIconUrl:
-        '/assets/icons/ic_906d0ec420abf9.webp',
+        './assets/icons/ic_906d0ec420abf9.webp',
       obtainableExternally: true,
       quantityPerSelection: 188,
       ticketsPerSelection: 20,

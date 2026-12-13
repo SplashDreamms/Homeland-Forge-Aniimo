@@ -2,23 +2,23 @@ import farmlandsPanoramaImg from '../assets/images/farmlands_panorama_1796478021
 import minesPanoramaImg from '../assets/images/mines_panorama_1796487939693.webp';
 import woodlandsPanoramaImg from '../assets/images/woodlands_panorama_1796478022939.webp';
 
-export const HOME_DESKTOP_BG_SRC = '/assets/aistudio/image_0cb47ff1.webp';
-export const HOME_DESKTOP_BG_FALLBACK_SRC = '/assets/aistudio/image_0cb47ff1.png';
-export const HOME_MOBILE_BG_SRC = '/assets/aistudio/image_8aed75f8.webp';
-export const HOME_MOBILE_BG_FALLBACK_SRC = '/assets/aistudio/image_8aed75f8.png';
-export const MOBILE_DRAWER_BG_SRC = '/assets/aistudio/image_dfcf9b00.png';
-export const MOBILE_MAIN_BG_SRC = '/assets/aistudio/image_26b6f83c.png';
-export const PLANNER_BOOK_BG_SRC = '/assets/aistudio/image_61ecce66.webp';
-export const REVIEW_BOOK_BG_SRC = '/assets/aistudio/image_a76c7c06.webp';
-export const ITEM_DETAIL_SHEET_BG_SRC = '/assets/aistudio/image_bc38b7ae.webp';
+export const HOME_DESKTOP_BG_SRC = './assets/aistudio/image_0cb47ff1.webp';
+export const HOME_DESKTOP_BG_FALLBACK_SRC = './assets/aistudio/image_0cb47ff1.png';
+export const HOME_MOBILE_BG_SRC = './assets/aistudio/image_8aed75f8.webp';
+export const HOME_MOBILE_BG_FALLBACK_SRC = './assets/aistudio/image_8aed75f8.png';
+export const MOBILE_DRAWER_BG_SRC = './assets/aistudio/image_dfcf9b00.png';
+export const MOBILE_MAIN_BG_SRC = './assets/aistudio/image_26b6f83c.png';
+export const PLANNER_BOOK_BG_SRC = './assets/aistudio/image_61ecce66.webp';
+export const REVIEW_BOOK_BG_SRC = './assets/aistudio/image_a76c7c06.webp';
+export const ITEM_DETAIL_SHEET_BG_SRC = './assets/aistudio/image_bc38b7ae.webp';
 
 export const STAR_WISH_ARTWORK_SRCS = [
-  '/assets/aistudio/image_01a08620.webp',
-  '/assets/aistudio/image_30c0ba48.webp',
-  '/assets/aistudio/image_be017825.webp',
-  '/assets/aistudio/image_9d8c175f.webp',
-  '/assets/aistudio/image_29b640f4.webp',
-  '/assets/aistudio/image_eef1de67.webp',
+  './assets/aistudio/image_01a08620.webp',
+  './assets/aistudio/image_30c0ba48.webp',
+  './assets/aistudio/image_be017825.webp',
+  './assets/aistudio/image_9d8c175f.webp',
+  './assets/aistudio/image_29b640f4.webp',
+  './assets/aistudio/image_eef1de67.webp',
 ] as const;
 
 export const EVOLUTION_PANORAMA_SRCS = [
@@ -28,30 +28,30 @@ export const EVOLUTION_PANORAMA_SRCS = [
 ] as const;
 
 export const ANIIMO_PORTRAIT_SRCS = [
-  '/assets/aniimo/an_8a9c8ef3a7af14.webp',
-  '/assets/aniimo/an_3c2dc54da870a5.webp',
-  '/assets/aniimo/an_7066e671bdb5e5.webp',
-  '/assets/aniimo/an_d78f8047e9f808.webp',
-  '/assets/aniimo/an_fb45ee34a0ed50.webp',
-  '/assets/aniimo/an_bcb7bbb460cf7b.webp',
-  '/assets/aniimo/an_f5cc60bcd8e059.webp',
-  '/assets/aniimo/an_edc07a490ba6cb.webp',
-  '/assets/aniimo/an_a390bc06cfaf34.webp',
+  './assets/aniimo/an_8a9c8ef3a7af14.webp',
+  './assets/aniimo/an_3c2dc54da870a5.webp',
+  './assets/aniimo/an_7066e671bdb5e5.webp',
+  './assets/aniimo/an_d78f8047e9f808.webp',
+  './assets/aniimo/an_fb45ee34a0ed50.webp',
+  './assets/aniimo/an_bcb7bbb460cf7b.webp',
+  './assets/aniimo/an_f5cc60bcd8e059.webp',
+  './assets/aniimo/an_edc07a490ba6cb.webp',
+  './assets/aniimo/an_a390bc06cfaf34.webp',
 ] as const;
 
 const CORE_SYSTEM_ICON_SRCS = [
-  '/assets/icons/ic_7def2724d67456.webp',
-  '/assets/icons/ic_ce492a3783bfc0.webp',
-  '/assets/icons/ic_94e134d7081d08.webp',
-  '/assets/icons/ic_2fadea8ca664e1.webp',
-  '/assets/icons/ic_268beb2c7c16e3.webp',
-  '/assets/icons/ic_1e0c62d9249902.webp',
-  '/assets/icons/ic_d3eeec9ad2ca67.webp',
-  '/assets/icons/ic_dfba500533699d.webp',
-  '/assets/icons/ic_e00d4f2225844b.webp',
-  '/assets/icons/ic_efc89095e8259f.webp',
-  '/assets/icons/ic_14a56687de37e8.webp',
-  '/assets/icons/ic_d08e26d9b94c18.webp',
+  './assets/icons/ic_7def2724d67456.webp',
+  './assets/icons/ic_ce492a3783bfc0.webp',
+  './assets/icons/ic_94e134d7081d08.webp',
+  './assets/icons/ic_2fadea8ca664e1.webp',
+  './assets/icons/ic_268beb2c7c16e3.webp',
+  './assets/icons/ic_1e0c62d9249902.webp',
+  './assets/icons/ic_d3eeec9ad2ca67.webp',
+  './assets/icons/ic_dfba500533699d.webp',
+  './assets/icons/ic_e00d4f2225844b.webp',
+  './assets/icons/ic_efc89095e8259f.webp',
+  './assets/icons/ic_14a56687de37e8.webp',
+  './assets/icons/ic_d08e26d9b94c18.webp',
 ] as const;
 
 const decodedCache = new Map<string, Promise<void>>();

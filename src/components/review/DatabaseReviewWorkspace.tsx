@@ -31,7 +31,7 @@ import { FeedbackNotice } from '../FeedbackNotice';
 import { PURCHASED_RECIPES_TRANSLATIONS } from '../../i18n/evolutionTranslations';
 import { MACHINE_PLANNER_TRANSLATIONS } from '../../i18n/machinePlannerTranslations';
 import { REVIEW_TRANSLATIONS } from '../../i18n/reviewTranslations';
-import type { LanguageCode } from '../../i18n/translations';
+import type { LanguageCode, ObjectiveId } from '../../i18n/translations';
 import { adaptCatalogForOptimizer } from '../../optimizer/catalogAdapter';
 import { clampEvolutionLevels } from '../../optimizer/evolutionPlanner';
 import { MAX_HOME_LEVEL } from '../../optimizer/facilityConfig';
@@ -116,6 +116,7 @@ interface DatabaseReviewWorkspaceProps {
   onActiveSectionChange?: (section: ReviewSection) => void;
   initialMotorhomeLevel?: number;
   onSyncMotorhomeLevel?: (level: number) => void;
+  objective?: ObjectiveId;
 }
 
 const REVIEW_BACKGROUND_SRC = REVIEW_BOOK_BG_SRC;
@@ -196,11 +197,14 @@ export function DatabaseReviewWorkspace({
   onActiveSectionChange,
   initialMotorhomeLevel,
   onSyncMotorhomeLevel,
+  objective = 'upgrade_motorhome',
 }: DatabaseReviewWorkspaceProps) {
   const db = useDatabase();
   const isDesktop = useIsDesktop();
   const t = REVIEW_TRANSLATIONS[language];
   const ribbon = RIBBON_LABELS[language];
+  const isProfitMode = objective === 'accumulate_money';
+  const maxCurrentHomeLevel = isProfitMode ? MAX_HOME_LEVEL : MAX_HOME_LEVEL - 1;
 
   const [eventPrefs, setEventPrefs] = useState<EventPrefs>(() => loadEventPrefs());
   const [plannerLevels, setPlannerLevels] = useState<{
@@ -209,16 +213,17 @@ export function DatabaseReviewWorkspace({
   }>(() => {
     const saved = loadSharedLevels();
     if (typeof initialMotorhomeLevel === 'number' && Number.isFinite(initialMotorhomeLevel)) {
-      const from = Math.max(1, Math.min(MAX_HOME_LEVEL - 1, Math.round(initialMotorhomeLevel)));
-      const to =
-        saved && saved.currentLevel === from
+      const from = Math.max(1, Math.min(maxCurrentHomeLevel, Math.round(initialMotorhomeLevel)));
+      const to = isProfitMode
+        ? from + 1
+        : saved && saved.currentLevel === from
           ? Math.max(from + 1, Math.min(MAX_HOME_LEVEL, Math.round(saved.desiredLevel)))
           : Math.min(MAX_HOME_LEVEL, from + 1);
-      const clamped = clampEvolutionLevels(from, to);
+      const clamped = clampEvolutionLevels(from, to, objective);
       return { currentLevel: clamped.fromLevel, desiredLevel: clamped.toLevel };
     }
     if (saved) {
-      const clamped = clampEvolutionLevels(saved.currentLevel, saved.desiredLevel);
+      const clamped = clampEvolutionLevels(saved.currentLevel, saved.desiredLevel, objective);
       return { currentLevel: clamped.fromLevel, desiredLevel: clamped.toLevel };
     }
     return { currentLevel: 10, desiredLevel: 11 };
@@ -264,22 +269,40 @@ export function DatabaseReviewWorkspace({
     String(plannerLevels.desiredLevel),
   );
 
+  useEffect(() => {
+    const clamped = clampEvolutionLevels(
+      plannerLevels.currentLevel,
+      plannerLevels.desiredLevel,
+      objective,
+    );
+    if (
+      clamped.fromLevel !== plannerLevels.currentLevel ||
+      clamped.toLevel !== plannerLevels.desiredLevel
+    ) {
+      setPlannerLevels({ currentLevel: clamped.fromLevel, desiredLevel: clamped.toLevel });
+      setCurrentLevelInput(String(clamped.fromLevel));
+      setDesiredLevelInput(String(clamped.toLevel));
+    }
+  }, [objective, plannerLevels.currentLevel, plannerLevels.desiredLevel]);
+
   function handlePlannerLevelsChange(nextFrom: number, nextTo: number) {
-    const clamped = clampEvolutionLevels(nextFrom, nextTo);
+    const clamped = clampEvolutionLevels(nextFrom, nextTo, objective);
     setPlannerLevels({ currentLevel: clamped.fromLevel, desiredLevel: clamped.toLevel });
     setCurrentLevelInput(String(clamped.fromLevel));
     setDesiredLevelInput(String(clamped.toLevel));
-    saveSharedLevels(clamped.fromLevel, clamped.toLevel);
+    saveSharedLevels(clamped.fromLevel, Math.min(MAX_HOME_LEVEL, clamped.toLevel));
     onSyncMotorhomeLevel?.(clamped.fromLevel);
   }
 
   function stepPlannerCurrentLevel(delta: number) {
     const parsed = Number.parseInt(currentLevelInput, 10);
     const base = Number.isFinite(parsed)
-      ? Math.max(1, Math.min(MAX_HOME_LEVEL - 1, parsed))
+      ? Math.max(1, Math.min(maxCurrentHomeLevel, parsed))
       : plannerLevels.currentLevel;
-    const nextFrom = Math.max(1, Math.min(MAX_HOME_LEVEL - 1, base + delta));
-    const nextTo = Math.max(nextFrom + 1, Math.min(MAX_HOME_LEVEL, plannerLevels.desiredLevel));
+    const nextFrom = Math.max(1, Math.min(maxCurrentHomeLevel, base + delta));
+    const nextTo = isProfitMode
+      ? nextFrom + 1
+      : Math.max(nextFrom + 1, Math.min(MAX_HOME_LEVEL, plannerLevels.desiredLevel));
     handlePlannerLevelsChange(nextFrom, nextTo);
   }
 
@@ -301,11 +324,13 @@ export function DatabaseReviewWorkspace({
       setCurrentLevelInput(String(plannerLevels.currentLevel));
       return;
     }
-    const clampedFrom = Math.max(1, Math.min(MAX_HOME_LEVEL - 1, parsed));
-    const nextTo = Math.max(
-      clampedFrom + 1,
-      Math.min(MAX_HOME_LEVEL, plannerLevels.desiredLevel),
-    );
+    const clampedFrom = Math.max(1, Math.min(maxCurrentHomeLevel, parsed));
+    const nextTo = isProfitMode
+      ? clampedFrom + 1
+      : Math.max(
+          clampedFrom + 1,
+          Math.min(MAX_HOME_LEVEL, plannerLevels.desiredLevel),
+        );
     handlePlannerLevelsChange(clampedFrom, nextTo);
   }
 
@@ -489,7 +514,7 @@ export function DatabaseReviewWorkspace({
     if (db.loading) return [];
     return resolveAutoStarWishRequiredItems({
       homeLevel: synergyAtLevel,
-      desiredHomeLevel: plannerLevels.desiredLevel,
+      desiredHomeLevel: isProfitMode ? synergyAtLevel : plannerLevels.desiredLevel,
       catalog: plannerCatalog,
       dbItems: db.items,
       dbRecipes: db.recipes,
@@ -501,6 +526,7 @@ export function DatabaseReviewWorkspace({
   }, [
     db.loading,
     synergyAtLevel,
+    isProfitMode,
     plannerLevels.desiredLevel,
     plannerCatalog,
     db.items,
@@ -547,6 +573,7 @@ export function DatabaseReviewWorkspace({
       buildSynergyStageSignature({
         atLevel: synergyAtLevel,
         targetNextLevel: synergyNextLevel,
+        objective,
         maxAniimoLevel,
         includePersonalityBonus,
         seasonEnabled,
@@ -561,6 +588,7 @@ export function DatabaseReviewWorkspace({
     [
       synergyAtLevel,
       synergyNextLevel,
+      objective,
       maxAniimoLevel,
       includePersonalityBonus,
       seasonEnabled,
@@ -587,6 +615,7 @@ export function DatabaseReviewWorkspace({
     const planInput = buildMachineStagePlanInput({
       atLevel: synergyAtLevel,
       targetNextLevel: synergyNextLevel,
+      objective,
       stock: [],
       maxAniimoLevel,
       includePersonalityBonus,
@@ -641,6 +670,7 @@ export function DatabaseReviewWorkspace({
     synergyStageSig,
     synergyAtLevel,
     synergyNextLevel,
+    objective,
     maxAniimoLevel,
     includePersonalityBonus,
     machineOverrides,
@@ -714,10 +744,9 @@ export function DatabaseReviewWorkspace({
     return t.sidebarPlanner.synergyLockedReason;
   }, [hasClimatePossible, minClimateUnlockLevel, t]);
 
-  const maxStageHomeLevel = Math.max(
-    plannerLevels.currentLevel,
-    plannerLevels.desiredLevel - 1,
-  );
+  const maxStageHomeLevel = isProfitMode
+    ? plannerLevels.currentLevel
+    : Math.max(plannerLevels.currentLevel, plannerLevels.desiredLevel - 1);
   const unlockedPurchasedRecipes = useMemo(
     () => PURCHASED_RECIPES.filter((r) => maxStageHomeLevel >= r.minHomeLevel),
     [maxStageHomeLevel],
@@ -931,7 +960,7 @@ export function DatabaseReviewWorkspace({
   }> = [
     {
       id: 'evolution',
-      label: t.nav.evolution,
+      label: isProfitMode ? t.nav.profitRoute : t.nav.evolution,
       icon: Caravan,
       count: null,
       slotTop: '32.4%',
@@ -1081,6 +1110,7 @@ export function DatabaseReviewWorkspace({
             <EvolutionPlannerView
               language={language}
               isDesktop={false}
+              objective={objective}
               initialCurrentLevel={initialMotorhomeLevel}
               currentLevel={plannerLevels.currentLevel}
               desiredLevel={plannerLevels.desiredLevel}
@@ -1099,6 +1129,7 @@ export function DatabaseReviewWorkspace({
             <MachinePlannerView
               language={language}
               isDesktop={false}
+              objective={objective}
               initialCurrentLevel={initialMotorhomeLevel}
               currentLevel={plannerLevels.currentLevel}
               desiredLevel={plannerLevels.desiredLevel}
@@ -1117,6 +1148,7 @@ export function DatabaseReviewWorkspace({
             <SynergyMapView
               language={language}
               isDesktop={false}
+              objective={objective}
               initialCurrentLevel={initialMotorhomeLevel}
               currentLevel={plannerLevels.currentLevel}
               desiredLevel={plannerLevels.desiredLevel}
@@ -1267,12 +1299,16 @@ export function DatabaseReviewWorkspace({
                     {t.sidebarPlanner.motorhomeLevel}
                   </span>
                 </div>
-                <div className="mt-[0.2cqw] grid grid-cols-2 gap-[0.34cqw]">
+                <div className={isProfitMode ? 'mt-[0.2cqw] grid grid-cols-1' : 'mt-[0.2cqw] grid grid-cols-2 gap-[0.34cqw]'}>
                   <div className="flex flex-col items-center">
                     <span className="mb-[0.08cqw] font-serif-book text-[0.5cqw] font-semibold uppercase tracking-[0.04em] text-[#D8CEB3]">
                       {t.sidebarPlanner.currentShort}
                     </span>
-                    <div className="flex w-full items-center justify-between overflow-hidden rounded-[0.48cqw] border border-[#C4963D]/70 bg-[#18301D] focus-within:border-[#FFE28A]">
+                    <div
+                      className={`flex items-center justify-between overflow-hidden rounded-[0.48cqw] border border-[#C4963D]/70 bg-[#18301D] focus-within:border-[#FFE28A] ${
+                        isProfitMode ? 'w-[76%]' : 'w-full'
+                      }`}
+                    >
                       <button
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
@@ -1317,7 +1353,7 @@ export function DatabaseReviewWorkspace({
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => stepPlannerCurrentLevel(1)}
-                        disabled={plannerLevels.currentLevel >= MAX_HOME_LEVEL - 1}
+                        disabled={plannerLevels.currentLevel >= maxCurrentHomeLevel}
                         aria-label={`${t.sidebarPlanner.motorhomeLevel} ${t.sidebarPlanner.currentShort} +`}
                         className="flex cursor-pointer items-center justify-center px-[0.24cqw] py-[0.18cqw] text-[#E9C97B] transition-colors hover:bg-[#264A2D] disabled:cursor-not-allowed disabled:opacity-35"
                       >
@@ -1326,6 +1362,7 @@ export function DatabaseReviewWorkspace({
                     </div>
                   </div>
 
+                  {!isProfitMode && (
                   <div className="flex flex-col items-center">
                     <span className="mb-[0.08cqw] font-serif-book text-[0.5cqw] font-semibold uppercase tracking-[0.04em] text-[#D8CEB3]">
                       {t.sidebarPlanner.desiredShort}
@@ -1383,6 +1420,7 @@ export function DatabaseReviewWorkspace({
                       </button>
                     </div>
                   </div>
+                  )}
                 </div>
               </div>
 
@@ -1623,6 +1661,7 @@ export function DatabaseReviewWorkspace({
               <EvolutionPlannerView
                 language={language}
                 isDesktop={true}
+                objective={objective}
                 initialCurrentLevel={initialMotorhomeLevel}
                 currentLevel={plannerLevels.currentLevel}
                 desiredLevel={plannerLevels.desiredLevel}
@@ -1642,6 +1681,7 @@ export function DatabaseReviewWorkspace({
               <MachinePlannerView
                 language={language}
                 isDesktop={true}
+                objective={objective}
                 initialCurrentLevel={initialMotorhomeLevel}
                 currentLevel={plannerLevels.currentLevel}
                 desiredLevel={plannerLevels.desiredLevel}
@@ -1661,6 +1701,7 @@ export function DatabaseReviewWorkspace({
               <SynergyMapView
                 language={language}
                 isDesktop={true}
+                objective={objective}
                 initialCurrentLevel={initialMotorhomeLevel}
                 currentLevel={plannerLevels.currentLevel}
                 desiredLevel={plannerLevels.desiredLevel}
@@ -2063,12 +2104,16 @@ export function DatabaseReviewWorkspace({
                                 {t.sidebarPlanner.motorhomeLevel}
                               </span>
                             </div>
-                            <div className="mt-1 grid grid-cols-2 gap-2">
+                            <div className={isProfitMode ? 'mt-1 grid grid-cols-1' : 'mt-1 grid grid-cols-2 gap-2'}>
                               <div className="flex flex-col items-center">
                                 <span className="mb-0.5 font-serif-book text-[10px] font-semibold uppercase tracking-[0.04em] text-[#D8CEB3]">
                                   {t.sidebarPlanner.currentShort}
                                 </span>
-                                <div className="flex w-full items-center justify-between overflow-hidden rounded-lg border border-[#C4963D]/70 bg-[#18301D] focus-within:border-[#FFE28A]">
+                                <div
+                                  className={`flex items-center justify-between overflow-hidden rounded-lg border border-[#C4963D]/70 bg-[#18301D] focus-within:border-[#FFE28A] ${
+                                    isProfitMode ? 'w-[74%]' : 'w-full'
+                                  }`}
+                                >
                                   <button
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
@@ -2113,7 +2158,7 @@ export function DatabaseReviewWorkspace({
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => stepPlannerCurrentLevel(1)}
-                                    disabled={plannerLevels.currentLevel >= MAX_HOME_LEVEL - 1}
+                                    disabled={plannerLevels.currentLevel >= maxCurrentHomeLevel}
                                     aria-label={`${t.sidebarPlanner.motorhomeLevel} ${t.sidebarPlanner.currentShort} +`}
                                     className="flex min-h-[30px] min-w-[26px] cursor-pointer items-center justify-center text-[#E9C97B] transition-colors hover:bg-[#264A2D] disabled:cursor-not-allowed disabled:opacity-35"
                                   >
@@ -2122,6 +2167,7 @@ export function DatabaseReviewWorkspace({
                                 </div>
                               </div>
 
+                              {!isProfitMode && (
                               <div className="flex flex-col items-center">
                                 <span className="mb-0.5 font-serif-book text-[10px] font-semibold uppercase tracking-[0.04em] text-[#D8CEB3]">
                                   {t.sidebarPlanner.desiredShort}
@@ -2179,6 +2225,7 @@ export function DatabaseReviewWorkspace({
                                   </button>
                                 </div>
                               </div>
+                              )}
                             </div>
                           </div>
 

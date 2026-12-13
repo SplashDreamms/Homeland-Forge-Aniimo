@@ -8,7 +8,6 @@ import { HomeEventPlotsControl } from './components/HomeEventPlotsControl';
 import { ParchmentSelect, type SelectOption } from './components/ParchmentSelect';
 import { ParchmentToggle } from './components/ParchmentToggle';
 import { PlannerReadinessModal } from './components/PlannerReadinessModal';
-import { PlannerWorkspace } from './components/planner/PlannerWorkspace';
 import type { ReviewSection } from './components/review/AuditDashboardView';
 import { DatabaseReviewWorkspace } from './components/review/DatabaseReviewWorkspace';
 import { PlannerCalculatingOverlay } from './components/review/PlannerCalculatingOverlay';
@@ -27,7 +26,6 @@ import {
   STAR_WISH_STATE_EVENT,
   getEventPlotLimits,
   getExcludedSpecialRecipeIds,
-  getHomeCraftPrefsSignature,
   loadAppSession,
   loadEventPrefs,
   loadFoodEnergyPrefs,
@@ -135,6 +133,16 @@ function HomelandForgeApp() {
   );
   const catalogRef = useRef(catalog);
   catalogRef.current = catalog;
+  const dbDataRef = useRef({
+    items: db.items,
+    recipes: db.recipes,
+    facilities: db.facilities,
+  });
+  dbDataRef.current = {
+    items: db.items,
+    recipes: db.recipes,
+    facilities: db.facilities,
+  };
 
   useEffect(() => {
     if (!db.loading && dbReadyWaitersRef.current.length > 0) {
@@ -339,11 +347,6 @@ function HomelandForgeApp() {
     };
   }, [foodEnergySelection, db.items, language, catalog.displayNames]);
 
-  const homeCraftSignature = useMemo(
-    () => getHomeCraftPrefsSignature(homeCraftPrefs),
-    [homeCraftPrefs],
-  );
-
   function handleLevelChange(level: number) {
     setHasExplicitHomeLevel(true);
     setMotorhomeLevel(level);
@@ -371,94 +374,52 @@ function HomelandForgeApp() {
     }, 180);
     launchTimersRef.current.push(pressTimer);
 
-    if (objective === 'upgrade_motorhome') {
-      const startedAt = performance.now();
-      try {
-        await waitForDatabaseReady();
-        if (launchRunIdRef.current !== runId) return;
-
-        await Promise.all([
-          preSolveEvolutionAndMachines({
-            motorhomeLevel,
-            catalog: catalogRef.current,
-            dbItems: db.items,
-            dbRecipes: db.recipes,
-            dbFacilities: db.facilities,
-            isCancelled: () => launchRunIdRef.current !== runId,
-            onProgress: ({ milestoneIdx, ratio }) => {
-              if (launchRunIdRef.current !== runId) return;
-              setLaunchMilestoneIdx(milestoneIdx);
-              setLaunchProgressRatio(ratio);
-            },
-          }),
-          ensureBackgroundDecoded(PLANNER_BOOK_BG_SRC, 1200),
-        ]);
-      } catch {
-        // Fallback smoothly: views will display or retry cleanly if needed
-      }
+    const startedAt = performance.now();
+    try {
+      await waitForDatabaseReady();
       if (launchRunIdRef.current !== runId) return;
 
-      const elapsed = performance.now() - startedAt;
-      const remainingMinMs = Math.max(0, 120 - elapsed);
-      if (remainingMinMs > 0) {
-        await new Promise((resolve) => {
-          const id = window.setTimeout(resolve, remainingMinMs);
-          launchTimersRef.current.push(id);
-        });
-      }
-      if (launchRunIdRef.current !== runId) return;
-
-      setLaunchingPlan(false);
-      setReviewInitialSection('evolution');
-      setView('database_review');
-      return;
+      await Promise.all([
+        preSolveEvolutionAndMachines({
+          motorhomeLevel,
+          objective,
+          catalog: catalogRef.current,
+          dbItems: dbDataRef.current.items,
+          dbRecipes: dbDataRef.current.recipes,
+          dbFacilities: dbDataRef.current.facilities,
+          isCancelled: () => launchRunIdRef.current !== runId,
+          onProgress: ({ milestoneIdx, ratio }) => {
+            if (launchRunIdRef.current !== runId) return;
+            setLaunchMilestoneIdx(milestoneIdx);
+            setLaunchProgressRatio(ratio);
+          },
+        }),
+        ensureBackgroundDecoded(PLANNER_BOOK_BG_SRC, 1200),
+      ]);
+    } catch {
+      // Fallback smoothly: views will display or retry cleanly if needed
     }
+    if (launchRunIdRef.current !== runId) return;
 
-    const t1 = window.setTimeout(() => {
-      setLaunchMilestoneIdx(2);
-      setLaunchProgressRatio(0.92);
-    }, 100);
-    const t2 = window.setTimeout(() => {
-      setLaunchingPlan(false);
-      setView('planner');
-    }, 220);
+    const elapsed = performance.now() - startedAt;
+    const remainingMinMs = Math.max(0, 120 - elapsed);
+    if (remainingMinMs > 0) {
+      await new Promise((resolve) => {
+        const id = window.setTimeout(resolve, remainingMinMs);
+        launchTimersRef.current.push(id);
+      });
+    }
+    if (launchRunIdRef.current !== runId) return;
 
-    launchTimersRef.current = [pressTimer, t1, t2];
+    setLaunchingPlan(false);
+    setReviewInitialSection('evolution');
+    setView('database_review');
   }
 
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
-        {view === 'planner' ? (
-          <motion.div
-            key="view-planner"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="min-h-screen w-full"
-          >
-            <PlannerWorkspace
-              key={`${motorhomeLevel}-${objective}-${includeEventRecipes}-${eventPrefs.pinePlots}-${eventPrefs.gingerPlots}-${homeCraftSignature}`}
-              language={language}
-              onChangeLanguage={setLanguage}
-              onBackToHome={() => setView('home')}
-              onOpenCatalog={() => openCatalog('planner')}
-              onOpenDatabaseReview={(section) => {
-                setReviewInitialSection(section ?? 'evolution');
-                setView('database_review');
-              }}
-              onOpenEvolutionPlanning={(lvl) => {
-                setMotorhomeLevel(lvl);
-                setReviewInitialSection('evolution');
-                setView('database_review');
-              }}
-              initialHomeLevel={motorhomeLevel}
-              initialObjective={objective}
-              initialIncludeEventRecipes={includeEventRecipes}
-            />
-          </motion.div>
-        ) : view === 'catalog' ? (
+        {view === 'catalog' ? (
           <motion.div
             key="view-catalog"
             initial={{ opacity: 0, y: 6 }}
@@ -491,6 +452,7 @@ function HomelandForgeApp() {
               onActiveSectionChange={setReviewInitialSection}
               initialMotorhomeLevel={hasExplicitHomeLevel ? motorhomeLevel : undefined}
               onSyncMotorhomeLevel={setMotorhomeLevel}
+              objective={objective}
             />
           </motion.div>
         ) : (
@@ -858,7 +820,10 @@ function HomelandForgeApp() {
               includeEventRecipes={includeEventRecipes}
               onClose={() => setPlannerModalOpen(false)}
               onOpenDatabaseReview={() => setView('database_review')}
-              onOpenPlanner={() => setView('planner')}
+              onOpenPlanner={() => {
+                setReviewInitialSection('evolution');
+                setView('database_review');
+              }}
             />
           </motion.main>
         )}

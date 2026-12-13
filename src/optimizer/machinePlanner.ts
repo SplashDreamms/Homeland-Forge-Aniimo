@@ -43,6 +43,7 @@ import {
   type HomeCraftPrefs,
 } from './plannerCache';
 import type { JsPlanInput, JsSeasonCropLimits } from './preparedInput';
+import type { ObjectiveId } from '../i18n/translations';
 
 export type MachinePlanViewMode = 'optimized' | 'by_version';
 
@@ -242,6 +243,7 @@ export function buildCustomSetupForLevel(
 export function buildMachineStagePlanInput(params: {
   atLevel: number;
   targetNextLevel: number;
+  objective?: ObjectiveId;
   stock?: Array<[string, number]>;
   maxAniimoLevel: number;
   includePersonalityBonus: boolean;
@@ -258,6 +260,7 @@ export function buildMachineStagePlanInput(params: {
   const {
     atLevel,
     targetNextLevel,
+    objective = 'upgrade_motorhome',
     stock = [],
     maxAniimoLevel,
     includePersonalityBonus,
@@ -271,6 +274,8 @@ export function buildMachineStagePlanInput(params: {
     homeCraftPrefs = null,
     forcedItemIds = [],
   } = params;
+
+  const isProfitMode = objective === 'accumulate_money';
 
   const normalizedForcedIds = [
     ...new Set((forcedItemIds ?? []).map((id) => id.trim()).filter(Boolean)),
@@ -313,7 +318,8 @@ export function buildMachineStagePlanInput(params: {
   const stageBase = buildEvolutionStageInput({
     atLevel,
     targetNextLevel,
-    stock,
+    objective,
+    stock: isProfitMode ? [] : stock,
     seasonEnabled,
     seasonCurrencyPerDay,
     seasonPlotLimits,
@@ -360,10 +366,12 @@ export function buildMachineStagePlanInput(params: {
     }
   }
 
-  const costDef = LEVEL_UP_COSTS[targetNextLevel];
-  const cost: Array<[string, number]> = costDef
-    ? [['coins', costDef.coins], ...costDef.items]
-    : stageBase.planInput.level_up?.cost ?? [];
+  const costDef = isProfitMode ? undefined : LEVEL_UP_COSTS[targetNextLevel];
+  const cost: Array<[string, number]> = isProfitMode
+    ? []
+    : costDef
+      ? [['coins', costDef.coins], ...costDef.items]
+      : stageBase.planInput.level_up?.cost ?? [];
 
   const effectiveSeasonEnabled = Boolean(seasonEnabled) && atLevel >= EVENT_MIN_HOME_LEVEL;
 
@@ -374,9 +382,9 @@ export function buildMachineStagePlanInput(params: {
     aniimo: includePersonalityBonus ? 'best' : 'custom',
     aniimo_levels: aniimoLevels,
     workers: includePersonalityBonus ? undefined : workers,
-    prioritize_byproducts: true,
-    activate_all_machines: true,
-    level_up: { cost, stock },
+    prioritize_byproducts: !isProfitMode,
+    activate_all_machines: !isProfitMode,
+    level_up: isProfitMode ? null : { cost, stock },
     ...(normalizedForcedIds.length > 0 ? { required_items: normalizedForcedIds } : {}),
     season: effectiveSeasonEnabled,
     season_currency_per_day: effectiveSeasonEnabled
@@ -473,6 +481,8 @@ export function summarizeMachinePlan(params: {
   catalog: CatalogAdaptResult;
   currentLevel: number;
   desiredLevel: number;
+  objective?: ObjectiveId;
+  horizonSeconds?: number;
   maxAniimoLevel: number;
   includePersonalityBonus: boolean;
   overrides?: MachineOverrideMap;
@@ -484,6 +494,8 @@ export function summarizeMachinePlan(params: {
     catalog,
     currentLevel,
     desiredLevel,
+    objective = 'upgrade_motorhome',
+    horizonSeconds: horizonSecondsParam,
     maxAniimoLevel,
     includePersonalityBonus,
     overrides = {},
@@ -491,7 +503,12 @@ export function summarizeMachinePlan(params: {
     forcedItemIds = null,
   } = params;
 
-  const { fromLevel } = clampEvolutionLevels(currentLevel, desiredLevel);
+  const isProfitMode = objective === 'accumulate_money';
+  const { fromLevel } = clampEvolutionLevels(currentLevel, desiredLevel, objective);
+  const explicitHorizon =
+    horizonSecondsParam != null && Number.isFinite(horizonSecondsParam) && horizonSecondsParam > 0
+      ? horizonSecondsParam
+      : null;
   const enabledOptional = getEnabledOptionalLightningFacilities(
     overrides,
     false,
@@ -550,8 +567,10 @@ export function summarizeMachinePlan(params: {
     if (plan.proven_optimal === false) provenOptimal = false;
     if (plan.solver_mode && plan.solver_mode !== 'exact_proven') usedFallbackOrLimit = true;
 
-    const stageSeconds = Math.max(1, plan.level_up?.seconds ?? 3600);
-    totalSeconds += plan.level_up?.seconds ?? 0;
+    const fallbackStageSec = explicitHorizon ?? 3600;
+    const explicitStageSec = explicitHorizon ?? plan.level_up?.seconds;
+    const stageSeconds = Math.max(1, explicitStageSec ?? fallbackStageSec);
+    totalSeconds += explicitStageSec ?? (isProfitMode ? fallbackStageSec : 0);
 
     // Index sold income streams for this stage
     const streamByFacItem = new Map<
@@ -632,7 +651,7 @@ export function summarizeMachinePlan(params: {
     }
   }
 
-  const horizonSeconds = totalSeconds > 0 ? totalSeconds : 3600;
+  const horizonSeconds = totalSeconds > 0 ? totalSeconds : (explicitHorizon ?? 3600);
   const setupAtStart = buildCustomSetupForLevel(
     fromLevel,
     overrides,
@@ -641,7 +660,7 @@ export function summarizeMachinePlan(params: {
     forcedItemIds,
   );
   const setupAtGoal = buildCustomSetupForLevel(
-    desiredLevel,
+    isProfitMode ? fromLevel : desiredLevel,
     overrides,
     false,
     homeCraftPrefs,

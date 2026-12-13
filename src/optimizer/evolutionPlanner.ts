@@ -15,6 +15,7 @@ import { baseItemName } from './models';
 import type { JsPlanInput, JsProductionPlan, JsSeasonCropLimits } from './preparedInput';
 import { getEmbeddedItems } from './csvLoader';
 import { resolveHomeCraftForLevel, type HomeCraftPrefs } from './plannerCache';
+import type { ObjectiveId } from '../i18n/translations';
 
 export interface MaterialRequirementEntry {
   id: string;
@@ -109,6 +110,7 @@ export interface EvolutionWoodlandRow {
   plots: number;
   woodPerPlot: number;
   woodPerCycle: number;
+  mainYieldPerCycle: number;
   cycleTimeSeconds: number;
   cycles: number;
   totalWood: number;
@@ -122,12 +124,21 @@ export interface EvolutionMineRow {
   plots: number;
   sandPerPlot: number;
   sandPerCycle: number;
+  mainYieldPerCycle: number;
   cycleTimeSeconds: number;
   cycles: number;
   totalSand: number;
   mainYieldTotal: number;
   reason: string;
   explanation: EvolutionChoiceExplanation;
+}
+
+export interface EvolutionTopProfitStream {
+  itemId: string;
+  facility: string;
+  coinsPerHour: number;
+  unitsPerHour: number;
+  sharePct: number;
 }
 
 export interface EvolutionPlanSummary {
@@ -142,6 +153,10 @@ export interface EvolutionPlanSummary {
   activeFarmlandPlots: number;
   activeWoodlandPlots: number;
   activeMinePlots: number;
+  totalCoinsPerSecond: number;
+  totalCoinsPerHour: number;
+  totalCoinsGenerated: number;
+  topStreams: EvolutionTopProfitStream[];
   provenOptimal: boolean;
   usedFallbackOrLimit: boolean;
   unreachableLevels: number[];
@@ -213,7 +228,12 @@ function buildRawChainMultiPLIERS_safe(): Record<string, number> {
 export function clampEvolutionLevels(
   currentLevel: number,
   desiredLevel: number,
+  objective: ObjectiveId = 'upgrade_motorhome',
 ): { fromLevel: number; toLevel: number } {
+  if (objective === 'accumulate_money') {
+    const fromLevel = Math.max(1, Math.min(MAX_HOME_LEVEL, Math.round(currentLevel)));
+    return { fromLevel, toLevel: fromLevel + 1 };
+  }
   const fromLevel = Math.max(1, Math.min(MAX_HOME_LEVEL - 1, Math.round(currentLevel)));
   const toLevel = Math.max(fromLevel + 1, Math.min(MAX_HOME_LEVEL, Math.round(desiredLevel)));
   return { fromLevel, toLevel };
@@ -464,6 +484,7 @@ export function getDefaultFacilityCountAtLevel(facilityName: string, homeLevel: 
 export function buildEvolutionStageInput(params: {
   atLevel: number;
   targetNextLevel: number;
+  objective?: ObjectiveId;
   stock?: Array<[string, number]>;
   farmlandCountOverride?: number | null;
   woodlandCountOverride?: number | null;
@@ -481,6 +502,7 @@ export function buildEvolutionStageInput(params: {
   const {
     atLevel,
     targetNextLevel,
+    objective = 'upgrade_motorhome',
     stock = [],
     farmlandCountOverride = null,
     woodlandCountOverride = null,
@@ -496,8 +518,10 @@ export function buildEvolutionStageInput(params: {
     extraRequiredItems = null,
   } = params;
 
-  const costDef = LEVEL_UP_COSTS[targetNextLevel];
-  if (!costDef) return null;
+  const isProfitMode = objective === 'accumulate_money';
+  if (isProfitMode && (atLevel < 1 || atLevel > MAX_HOME_LEVEL)) return null;
+  const costDef = isProfitMode ? undefined : LEVEL_UP_COSTS[targetNextLevel];
+  if (!isProfitMode && !costDef) return null;
 
   const normalizedForcedIds = [
     ...new Set((forcedItemIds ?? []).map((id) => id.trim()).filter(Boolean)),
@@ -555,9 +579,11 @@ export function buildEvolutionStageInput(params: {
     if (!Number.isFinite(qty) || qty <= 0) return;
     costMap.set(id, (costMap.get(id) ?? 0) + Math.round(qty));
   };
-  addCost('coins', costDef.coins);
-  for (const [id, qty] of costDef.items) {
-    addCost(id, qty);
+  if (costDef) {
+    addCost('coins', costDef.coins);
+    for (const [id, qty] of costDef.items) {
+      addCost(id, qty);
+    }
   }
   for (const [id, qty] of extraRequiredItems ?? []) {
     if (id && id !== 'coins') addCost(id, qty);
@@ -576,9 +602,12 @@ export function buildEvolutionStageInput(params: {
       facilities,
       modules: setup.modules,
       aniimo: 'best',
-      prioritize_byproducts: true,
-      activate_all_machines: true,
-      level_up: { cost, stock },
+      prioritize_byproducts: !isProfitMode,
+      activate_all_machines: !isProfitMode,
+      level_up:
+        isProfitMode && cost.length === 0
+          ? null
+          : { cost, stock: isProfitMode ? [] : stock },
       priorities: [],
       ...(normalizedForcedIds.length > 0 ? { required_items: normalizedForcedIds } : {}),
       season: effectiveSeasonEnabled,
@@ -607,8 +636,16 @@ export function summarizeEvolutionPlans(params: {
   farmlandCountAtStart: number;
   woodlandCountAtStart: number;
   mineCountAtStart?: number;
+  horizonSeconds?: number;
 }): EvolutionPlanSummary {
-  const { stages, catalog, farmlandCountAtStart, woodlandCountAtStart, mineCountAtStart = 0 } = params;
+  const {
+    stages,
+    catalog,
+    farmlandCountAtStart,
+    woodlandCountAtStart,
+    mineCountAtStart = 0,
+    horizonSeconds,
+  } = params;
   const allCatalogItems = [...catalog.baseItems, ...catalog.seasonItems];
   const catalogBaseNames = new Set(allCatalogItems.map((i) => baseItemName(i.name)));
   const resolveProducedItem = (name: string): string => {
@@ -623,10 +660,30 @@ export function summarizeEvolutionPlans(params: {
     allCatalogItems.map((i) => [`${i.facility}\0${i.name}`, i]),
   );
 
+  const explicitHorizon =
+    horizonSeconds != null && Number.isFinite(horizonSeconds) && horizonSeconds > 0
+      ? horizonSeconds
+      : null;
+
   let totalSeconds = 0;
+  let totalCoinsGenerated = 0;
+  let weightedRateNum = 0;
+  let weightedRateDenom = 0;
+  let fallbackRateSum = 0;
   let provenOptimal = stages.length > 0;
   let usedFallbackOrLimit = false;
   const unreachableLevels: number[] = [];
+
+  type TopStreamAgg = {
+    itemId: string;
+    facility: string;
+    weightedCoinsPerHour: number;
+    weightSeconds: number;
+    fallbackCoinsPerHour: number;
+    weightedUnitsPerHour: number;
+    fallbackUnitsPerHour: number;
+  };
+  const topStreamMap = new Map<string, TopStreamAgg>();
 
   type DownstreamAgg = {
     productId: string;
@@ -659,6 +716,7 @@ export function summarizeEvolutionPlans(params: {
   type WoodlandAgg = {
     itemId: string;
     woodPerPlot: number;
+    mainYieldPerPlot: number;
     maxPlots: number;
     cycleTimeSeconds: number;
     totalCycles: number;
@@ -675,6 +733,7 @@ export function summarizeEvolutionPlans(params: {
   type MineAgg = {
     itemId: string;
     sandPerPlot: number;
+    mainYieldPerPlot: number;
     maxPlots: number;
     cycleTimeSeconds: number;
     totalCycles: number;
@@ -810,8 +869,15 @@ export function summarizeEvolutionPlans(params: {
       usedFallbackOrLimit = true;
     }
 
-    const stageSeconds = plan.level_up?.seconds ?? 0;
+    const stageSeconds = explicitHorizon ?? (plan.level_up?.seconds ?? 0);
     totalSeconds += stageSeconds;
+    const stageRate = Math.max(0, plan.rate_per_second ?? 0);
+    fallbackRateSum += stageRate;
+    if (stageSeconds > 0) {
+      totalCoinsGenerated += stageRate * stageSeconds;
+      weightedRateNum += stageRate * stageSeconds;
+      weightedRateDenom += stageSeconds;
+    }
 
     const isPrimaryStage = sIdx === 0;
 
@@ -853,6 +919,31 @@ export function summarizeEvolutionPlans(params: {
           ratePerSecond: stream.rate_per_second,
           unitsPerSecond: stream.units_per_second,
         });
+      }
+
+      if (stream.rate_per_second > 0) {
+        const streamKey = `${base}\0${stream.facility}`;
+        const existingTop = topStreamMap.get(streamKey);
+        const coinsPerHour = stream.rate_per_second * 3600;
+        const unitsPerHour = stream.units_per_second * 3600;
+        const weightSec = stageSeconds > 0 ? stageSeconds : 0;
+        if (existingTop) {
+          existingTop.weightedCoinsPerHour += coinsPerHour * weightSec;
+          existingTop.weightSeconds += weightSec;
+          existingTop.fallbackCoinsPerHour = Math.max(existingTop.fallbackCoinsPerHour, coinsPerHour);
+          existingTop.weightedUnitsPerHour += unitsPerHour * weightSec;
+          existingTop.fallbackUnitsPerHour = Math.max(existingTop.fallbackUnitsPerHour, unitsPerHour);
+        } else {
+          topStreamMap.set(streamKey, {
+            itemId: base,
+            facility: stream.facility,
+            weightedCoinsPerHour: coinsPerHour * weightSec,
+            weightSeconds: weightSec,
+            fallbackCoinsPerHour: coinsPerHour,
+            weightedUnitsPerHour: unitsPerHour * weightSec,
+            fallbackUnitsPerHour: unitsPerHour,
+          });
+        }
       }
     }
 
@@ -978,6 +1069,7 @@ export function summarizeEvolutionPlans(params: {
           entry = {
             itemId: step.item_name,
             woodPerPlot,
+            mainYieldPerPlot,
             maxPlots: plots,
             cycleTimeSeconds: cycleTime,
             totalCycles: cycles,
@@ -1020,6 +1112,7 @@ export function summarizeEvolutionPlans(params: {
           entry = {
             itemId: step.item_name,
             sandPerPlot,
+            mainYieldPerPlot,
             maxPlots: plots,
             cycleTimeSeconds: cycleTime,
             totalCycles: cycles,
@@ -1070,6 +1163,7 @@ export function summarizeEvolutionPlans(params: {
         plots: r.maxPlots,
         woodPerPlot: r.woodPerPlot,
         woodPerCycle,
+        mainYieldPerCycle: Math.round(r.maxPlots * r.mainYieldPerPlot),
         cycleTimeSeconds: r.cycleTimeSeconds,
         cycles: r.totalCycles,
         totalWood: r.totalWood,
@@ -1078,7 +1172,11 @@ export function summarizeEvolutionPlans(params: {
         explanation: finalizeExplanation(r, woodPerCycle, r.totalWood),
       };
     })
-    .sort((a, b) => b.totalWood - a.totalWood);
+    .sort((a, b) =>
+      explicitHorizon
+        ? b.mainYieldTotal - a.mainYieldTotal || b.totalWood - a.totalWood
+        : b.totalWood - a.totalWood || b.mainYieldTotal - a.mainYieldTotal,
+    );
 
   const mineRows: EvolutionMineRow[] = [...mineMap.values()]
     .map((r) => {
@@ -1088,6 +1186,7 @@ export function summarizeEvolutionPlans(params: {
         plots: r.maxPlots,
         sandPerPlot: r.sandPerPlot,
         sandPerCycle,
+        mainYieldPerCycle: Math.round(r.maxPlots * r.mainYieldPerPlot),
         cycleTimeSeconds: r.cycleTimeSeconds,
         cycles: r.totalCycles,
         totalSand: r.totalSand,
@@ -1096,12 +1195,53 @@ export function summarizeEvolutionPlans(params: {
         explanation: finalizeExplanation(r, 0, 0, sandPerCycle, r.totalSand),
       };
     })
-    .sort((a, b) => b.totalSand - a.totalSand);
+    .sort((a, b) =>
+      explicitHorizon
+        ? b.mainYieldTotal - a.mainYieldTotal || b.totalSand - a.totalSand
+        : b.totalSand - a.totalSand || b.mainYieldTotal - a.mainYieldTotal,
+    );
 
   const totalCycles =
     farmlandRows.reduce((s, r) => s + r.cycles, 0) +
     woodlandRows.reduce((s, r) => s + r.cycles, 0) +
     mineRows.reduce((s, r) => s + r.cycles, 0);
+
+  const totalCoinsPerSecond =
+    weightedRateDenom > 0
+      ? weightedRateNum / weightedRateDenom
+      : stages.length > 0
+        ? fallbackRateSum / stages.length
+        : 0;
+  const totalCoinsPerHour = totalCoinsPerSecond * 3600;
+  const effectiveGenerated =
+    totalCoinsGenerated > 0
+      ? totalCoinsGenerated
+      : totalSeconds > 0
+        ? totalCoinsPerSecond * totalSeconds
+        : 0;
+
+  const rawTopStreams = [...topStreamMap.values()]
+    .map((s) => {
+      const coinsPerHour =
+        s.weightSeconds > 0 ? s.weightedCoinsPerHour / s.weightSeconds : s.fallbackCoinsPerHour;
+      const unitsPerHour =
+        s.weightSeconds > 0 ? s.weightedUnitsPerHour / s.weightSeconds : s.fallbackUnitsPerHour;
+      return {
+        itemId: s.itemId,
+        facility: s.facility,
+        coinsPerHour,
+        unitsPerHour,
+      };
+    })
+    .sort((a, b) => b.coinsPerHour - a.coinsPerHour);
+  const topStreamDenominator =
+    totalCoinsPerHour > 0
+      ? totalCoinsPerHour
+      : rawTopStreams.reduce((sum, s) => sum + s.coinsPerHour, 0);
+  const topStreams: EvolutionTopProfitStream[] = rawTopStreams.map((s) => ({
+    ...s,
+    sharePct: topStreamDenominator > 0 ? (s.coinsPerHour / topStreamDenominator) * 100 : 0,
+  }));
 
   return {
     totalSeconds,
@@ -1115,6 +1255,10 @@ export function summarizeEvolutionPlans(params: {
     activeFarmlandPlots,
     activeWoodlandPlots,
     activeMinePlots,
+    totalCoinsPerSecond,
+    totalCoinsPerHour,
+    totalCoinsGenerated: effectiveGenerated,
+    topStreams,
     provenOptimal,
     usedFallbackOrLimit,
     unreachableLevels,
