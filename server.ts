@@ -9,8 +9,8 @@ import {
   encryptJsonPayload,
   readEncryptedJsonFile,
   writeEncryptedJsonFileAtomic,
-} from './src/db/vaultCrypto';
-import { sealTransportEnvelope } from './src/db/transportSeal';
+} from './src/db/vaultCrypto.ts';
+import { sealTransportEnvelope } from './src/db/transportSeal.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
