@@ -604,6 +604,7 @@ export function buildEvolutionStageInput(params: {
       aniimo: 'best',
       prioritize_byproducts: !isProfitMode,
       activate_all_machines: !isProfitMode,
+      allocate_idle_refiners: isProfitMode,
       level_up:
         isProfitMode && cost.length === 0
           ? null

@@ -960,7 +960,7 @@ export function buildEvolutionPlanSignature(params: {
   const seasSuffix = seasonEnabled
     ? `:seas=1:${seasonCurrencyPerDay ?? DEFAULT_EVENT_DAILY_BUDGET}${plotPart}`
     : '';
-  return `evo:${fromLevel}->${toLevel}:f=${farmlandCountOverride !== null ? farmlandCountOverride : 'auto'}:w=${woodlandCountOverride !== null ? woodlandCountOverride : 'auto'}:m=${mineCountOverride !== null ? mineCountOverride : 'auto'}:pr=${purchasedSignature}:optL=${homeCraftSignature}${objSuffix}${seasSuffix}${reqSuffix}${stkSuffix}${feSuffix}:cov3:${catalogFingerprint}`;
+  return `evo:${fromLevel}->${toLevel}:f=${farmlandCountOverride !== null ? farmlandCountOverride : 'auto'}:w=${woodlandCountOverride !== null ? woodlandCountOverride : 'auto'}:m=${mineCountOverride !== null ? mineCountOverride : 'auto'}:pr=${purchasedSignature}:optL=${homeCraftSignature}${objSuffix}${seasSuffix}${reqSuffix}${stkSuffix}${feSuffix}:cov4:${catalogFingerprint}`;
 }
 
 export function buildMachineOverridesSignature(overrides: MachineOverrideMap): string {
@@ -1006,7 +1006,7 @@ export function buildMachinePlanSignature(params: {
   const seasVal = seasonEnabled
     ? `1:${seasonCurrencyPerDay ?? DEFAULT_EVENT_DAILY_BUDGET}${plotPart}`
     : '0';
-  return `mach:${fromLevel}->${toLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${objSuffix}${reqSuffix}:cov3:${catalogFingerprint}`;
+  return `mach:${fromLevel}->${toLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${objSuffix}${reqSuffix}:cov4:${catalogFingerprint}`;
 }
 
 export function buildSynergyStageSignature(params: {
@@ -1047,7 +1047,7 @@ export function buildSynergyStageSignature(params: {
   const seasVal = seasonEnabled
     ? `1:${seasonCurrencyPerDay ?? DEFAULT_EVENT_DAILY_BUDGET}${plotPart}`
     : '0';
-  return `syn:${atLevel}->${targetNextLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${objSuffix}${reqSuffix}:cov3:${catalogFingerprint}`;
+  return `syn:${atLevel}->${targetNextLevel}:ani=${maxAniimoLevel}:pers=${includePersonalityBonus ? 1 : 0}:seas=${seasVal}:pr=${purchasedSignature}:ovr=${buildMachineOverridesSignature(machineOverrides)}:optL=${homeCraftSignature}${objSuffix}${reqSuffix}:cov4:${catalogFingerprint}`;
 }
 
 export function loadEvolutionSettings(): SavedEvolutionSettings | null {

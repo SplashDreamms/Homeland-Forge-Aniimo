@@ -384,6 +384,7 @@ export function buildMachineStagePlanInput(params: {
     workers: includePersonalityBonus ? undefined : workers,
     prioritize_byproducts: !isProfitMode,
     activate_all_machines: !isProfitMode,
+    allocate_idle_refiners: isProfitMode,
     level_up: isProfitMode ? null : { cost, stock },
     ...(normalizedForcedIds.length > 0 ? { required_items: normalizedForcedIds } : {}),
     season: effectiveSeasonEnabled,
