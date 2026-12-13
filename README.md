@@ -1,14 +1,10 @@
 # 🏡 Homeland Forge
 
-\<p align="center">
-&#x20; \<strong>Your cozy companion for Aniimo's homeland management.\</strong>
-&#x20; \<br>
-&#x20; Plan, optimize, and manage your resources with a little help from your cottage.
-\</p>
+\<p align="center">   \<strong>Your cozy companion for Aniimo's homeland management.\</strong>   \<br>   Plan, optimize, and manage your resources with a little help from your cottage. \</p>
 
 \<p align="center">   \<a href="[https://ai.studio/apps/6b91d080-ca68-4b93-a96c-143d7fc477e1](https://ai.studio/apps/6b91d080-ca68-4b93-a96c-143d7fc477e1)">     \<img src="[https://img.shields.io/badge/✨-Open%20in%20Google%20AI%20Studio-8B7355?style=for-the-badge](https://img.shields.io/badge/✨-Open%20in%20Google%20AI%20Studio-8B7355?style=for-the-badge)" alt="Open in Google AI Studio">   \</a> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=flat-square\&logo=react\&logoColor=black)">   \<img src="[https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square\&logo=typescript\&logoColor=white)">   \<img src="[https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square\&logo=vite\&logoColor=white)">   \<img src="[https://img.shields.io/badge/Powered%20by-Gemini-8E75B2?style=flat-square&logo=google](https://img.shields.io/badge/Powered%20by-Gemini-8E75B2?style=flat-square\&logo=google)"> \</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=flat-square\&logo=react\&logoColor=black)" alt="React">   \<img src="[https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" alt="TypeScript">   \<img src="[https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square\&logo=vite\&logoColor=white)" alt="Vite">   \<img src="[https://img.shields.io/badge/Powered%20by-Gemini-8E75B2?style=flat-square&logo=google](https://img.shields.io/badge/Powered%20by-Gemini-8E75B2?style=flat-square\&logo=google)" alt="Gemini"> \</p>
 
 ---
 
@@ -84,7 +80,7 @@ Homeland Forge is built using:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Homeland-Forge-Aniimo.git
+   git clone https://github.com/SplashDreamms/Homeland-Forge-Aniimo.git
    ```
 
 2. Navigate to the project directory:
