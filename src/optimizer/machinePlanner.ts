@@ -42,7 +42,11 @@ import {
   resolveHomeCraftForLevel,
   type HomeCraftPrefs,
 } from './plannerCache';
-import type { JsPlanInput, JsSeasonCropLimits } from './preparedInput';
+import type {
+  JsEnvironmentAssignment,
+  JsPlanInput,
+  JsSeasonCropLimits,
+} from './preparedInput';
 import type { ObjectiveId } from '../i18n/translations';
 
 export type MachinePlanViewMode = 'optimized' | 'by_version';
@@ -93,6 +97,74 @@ export interface MachinePlanRow {
   isInactive?: boolean;
 }
 
+export type ClimateBuildingName = 'Heat Furnace' | 'Cooling Unit' | 'Sunlamp';
+
+export const CLIMATE_BUILDING_ABILITY_MAP: ReadonlyArray<{
+  building: ClimateBuildingName;
+  ability: 'Fire' | 'Ice' | 'Light';
+}> = [
+  { building: 'Heat Furnace', ability: 'Fire' },
+  { building: 'Cooling Unit', ability: 'Ice' },
+  { building: 'Sunlamp', ability: 'Light' },
+];
+
+export function countClimateBuildingsInPlan(
+  assignments: readonly JsEnvironmentAssignment[] | undefined | null,
+): Record<ClimateBuildingName, number> {
+  const counts: Record<ClimateBuildingName, number> = {
+    'Heat Furnace': 0,
+    'Cooling Unit': 0,
+    Sunlamp: 0,
+  };
+  if (!assignments || assignments.length === 0) return counts;
+
+  const addBuilding = (name: string, n: number) => {
+    if (name === 'Heat Furnace' || name === 'Cooling Unit' || name === 'Sunlamp') {
+      counts[name] += n;
+    }
+  };
+
+  // Deduplicate paired zone slices (zone 0/1/2) into physical pairs matching synergyMap.ts
+  const pairBlocks = new Map<string, { building: string; partner: string; zones: Set<number> }>();
+  let idx = 0;
+
+  for (const a of assignments) {
+    const unitCount = Math.max(a.layouts?.length ?? 0, a.units ?? 0);
+    if (unitCount <= 0) continue;
+
+    if (!a.partner) {
+      addBuilding(a.building, unitCount);
+      continue;
+    }
+
+    const [partnerBld, dx, dy] = a.partner;
+    const zone = a.zone ?? 0;
+    const prefix = `${a.building}|${partnerBld},${dx},${dy}|`;
+    for (let u = 0; u < unitCount; u++) {
+      const matchKey = [...pairBlocks.keys()].find(
+        (k) => k.startsWith(prefix) && !pairBlocks.get(k)!.zones.has(zone),
+      );
+      if (matchKey) {
+        pairBlocks.get(matchKey)!.zones.add(zone);
+      } else {
+        const newKey = `${prefix}${idx++}`;
+        pairBlocks.set(newKey, {
+          building: a.building,
+          partner: partnerBld,
+          zones: new Set([zone]),
+        });
+      }
+    }
+  }
+
+  for (const block of pairBlocks.values()) {
+    addBuilding(block.building, 1);
+    addBuilding(block.partner, 1);
+  }
+
+  return counts;
+}
+
 export interface MachinePlanSummary {
   rows: MachinePlanRow[];
   activeMachineUnits: number;
@@ -107,6 +179,7 @@ export interface MachinePlanSummary {
   totalSeconds: number;
   provenOptimal: boolean;
   usedFallbackOrLimit: boolean;
+  climateBuildings: Record<ClimateBuildingName, number>;
 }
 
 const ROMAN_NUMERALS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const;
@@ -887,6 +960,20 @@ export function summarizeMachinePlan(params: {
     rawRows.push(...inactiveRows);
   }
 
+  const climateBuildings: Record<ClimateBuildingName, number> = {
+    'Heat Furnace': 0,
+    'Cooling Unit': 0,
+    Sunlamp: 0,
+  };
+  for (const stage of stages) {
+    const stageCounts = countClimateBuildingsInPlan(stage.plan.environment_assignments);
+    for (const { building } of CLIMATE_BUILDING_ABILITY_MAP) {
+      if (stageCounts[building] > climateBuildings[building]) {
+        climateBuildings[building] = stageCounts[building];
+      }
+    }
+  }
+
   return {
     rows: rawRows,
     activeMachineUnits,
@@ -901,6 +988,7 @@ export function summarizeMachinePlan(params: {
     totalSeconds,
     provenOptimal,
     usedFallbackOrLimit,
+    climateBuildings,
   };
 }
 
@@ -1156,5 +1244,10 @@ export function buildVersionBreakdownRows(params: {
     totalSeconds: horizonHours * 3600,
     provenOptimal: true,
     usedFallbackOrLimit: false,
+    climateBuildings: {
+      'Heat Furnace': 0,
+      'Cooling Unit': 0,
+      Sunlamp: 0,
+    },
   };
 }

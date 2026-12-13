@@ -39,6 +39,7 @@ import {
   buildCustomSetupForLevel,
   buildMachineStagePlanInput,
   buildVersionBreakdownRows,
+  CLIMATE_BUILDING_ABILITY_MAP,
   getMaxFacilityVersion,
   summarizeMachinePlan,
   WORKER_MACHINES,
@@ -1171,6 +1172,7 @@ export function MachinePlannerView({
             personalityLetter: string | null;
             stationCount: number;
             dutyLabel?: string;
+            exactCount?: boolean;
           }
         >;
       }
@@ -1256,6 +1258,35 @@ export function MachinePlannerView({
       });
     }
 
+    // Climate emitter buildings require 1 dedicated Aniimo each (no personality bonus):
+    // Heat Furnace -> Fire, Cooling Unit -> Ice, Sunlamp -> Light
+    for (const { building, ability } of CLIMATE_BUILDING_ABILITY_MAP) {
+      const climateCount = optimizedSummary.climateBuildings[building] ?? 0;
+      if (climateCount <= 0) continue;
+
+      let group = byGroup.get(ability);
+      if (!group) {
+        group = {
+          key: ability,
+          ability,
+          specificFamily: null,
+          stationCount: 0,
+          hasTableRows: false,
+          sharedFarmDuties: [],
+          personalities: new Map(),
+        };
+        byGroup.set(ability, group);
+      }
+      group.stationCount += climateCount;
+      group.personalities.set(`__climate__:${building}`, {
+        personalityName: null,
+        personalityLetter: null,
+        stationCount: climateCount,
+        dutyLabel: getFacilityLabel(building),
+        exactCount: true,
+      });
+    }
+
     let totalEstimatedAniimos = 0;
     let totalStations = 0;
     const groups = [...byGroup.values()]
@@ -1263,7 +1294,7 @@ export function MachinePlannerView({
         const personalities = [...g.personalities.values()]
           .map((p) => ({
             ...p,
-            estimatedCount: estimateSharedCount(p.stationCount),
+            estimatedCount: p.exactCount ? p.stationCount : estimateSharedCount(p.stationCount),
           }))
           .sort((a, b) => b.estimatedCount - a.estimatedCount || b.stationCount - a.stationCount);
         const estimatedCount = personalities.reduce((s, p) => s + p.estimatedCount, 0);
@@ -1302,7 +1333,14 @@ export function MachinePlannerView({
       totalStations,
       groups,
     };
-  }, [activeSummary.rows, getAbilityLabel, language, t.rosterBar.farmlandDuties]);
+  }, [
+    activeSummary.rows,
+    optimizedSummary.climateBuildings,
+    getAbilityLabel,
+    getFacilityLabel,
+    language,
+    t.rosterBar.farmlandDuties,
+  ]);
 
   function getItemImageUrl(itemId: string): string | undefined {
     const base = baseItemName(itemId);

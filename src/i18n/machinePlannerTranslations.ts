@@ -313,6 +313,9 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
       'Aniipod Maker': 'Fábrica de Aniicápsulas',
       'Woodworking Bench': 'Banca de Marcenaria',
       'Chimney Kiln': 'Forno com Chaminé',
+      'Heat Furnace': 'Forno de Calor',
+      'Cooling Unit': 'Resfriador',
+      Sunlamp: 'Lâmpada Solar',
     },
     purchasedPrompt: PURCHASED_RECIPES_TRANSLATIONS['pt-BR'],
     rosterBar: {
@@ -509,6 +512,9 @@ export const MACHINE_PLANNER_TRANSLATIONS: Record<
       'Aniipod Maker': 'Aniipod Maker',
       'Woodworking Bench': 'Woodworking Bench',
       'Chimney Kiln': 'Chimney Kiln',
+      'Heat Furnace': 'Heat Furnace',
+      'Cooling Unit': 'Cooling Unit',
+      Sunlamp: 'Sunlamp',
     },
     purchasedPrompt: PURCHASED_RECIPES_TRANSLATIONS.en,
     rosterBar: {

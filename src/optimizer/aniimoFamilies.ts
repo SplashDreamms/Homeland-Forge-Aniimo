@@ -10,7 +10,9 @@ export type SpecificAniimoFamilyId =
   | 'caralodia'
   | 'borbograca'
   | 'estelaris'
-  | 'bolsifada';
+  | 'bolsifada'
+  | 'odoran'
+  | 'realboin';
 
 export interface AniimoFamilyDef {
   id: SpecificAniimoFamilyId;
@@ -105,6 +107,22 @@ export const SPECIFIC_ANIIMO_FAMILIES: Record<SpecificAniimoFamilyId, AniimoFami
       en: { short: 'Bolsifada', full: 'Bolsifada Family' },
     },
   },
+  odoran: {
+    id: 'odoran',
+    iconUrl: './assets/aniimo/an_eab258498aa76e.webp',
+    names: {
+      'pt-BR': { short: 'Odoran', full: 'Família Odoran' },
+      en: { short: 'Odoran', full: 'Odoran Family' },
+    },
+  },
+  realboin: {
+    id: 'realboin',
+    iconUrl: './assets/aniimo/an_d604bfdd08e037.webp',
+    names: {
+      'pt-BR': { short: 'Realboin', full: 'Família Realboin' },
+      en: { short: 'Realboin', full: 'Realboin Family' },
+    },
+  },
 };
 
 export const FAMILY_FILTER_PREFIX = 'family:';
@@ -172,6 +190,11 @@ export function resolveSpecificAniimoFamily(
     if (normalized === 'gold_speck_cap') return SPECIFIC_ANIIMO_FAMILIES.bolsifada;
   }
 
+  if (facility === 'Dewy House') {
+    if (normalized === 'aromathyst') return SPECIFIC_ANIIMO_FAMILIES.odoran;
+    if (normalized === 'honey') return SPECIFIC_ANIIMO_FAMILIES.realboin;
+  }
+
   return null;
 }
 
@@ -179,6 +202,8 @@ export function getFacilitySpecificFamilies(facility: string): AniimoFamilyDef[]
   switch (facility) {
     case 'Floral Windmill':
       return [SPECIFIC_ANIIMO_FAMILIES.borbograca];
+    case 'Dewy House':
+      return [SPECIFIC_ANIIMO_FAMILIES.odoran, SPECIFIC_ANIIMO_FAMILIES.realboin];
     case 'Nimbus Bed':
       return [SPECIFIC_ANIIMO_FAMILIES.nimbi, SPECIFIC_ANIIMO_FAMILIES.iris];
     case 'Tidewhisper Sandcastle':

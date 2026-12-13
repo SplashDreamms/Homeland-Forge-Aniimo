@@ -7,7 +7,11 @@ import {
   type FacilityTierConfig,
 } from './facilityConfig';
 import { splitByEnvironmentUnit, type EnvUnitSlice, type LayoutRect } from './layout';
-import { computeOperatorProfile, toRomanVersion } from './machinePlanner';
+import {
+  CLIMATE_BUILDING_ABILITY_MAP,
+  computeOperatorProfile,
+  toRomanVersion,
+} from './machinePlanner';
 import {
   COVERAGE_RADIUS,
   ENVIRONMENT_BUILDINGS,
@@ -1046,39 +1050,56 @@ export function buildInitialSynergyMapState(params: {
     mode: ThermalEnv,
     rect: LayoutRect,
     uid: number,
-  ): MapFacilityNode => ({
-    id: `${clusterId}_emitter_${uid}`,
-    clusterId,
-    kind: 'thermal',
-    facility: building,
-    category: 'Environment',
-    x: rect.x,
-    y: rect.y,
-    w: rect.w,
-    h: rect.h,
-    optimalX: rect.x,
-    optimalY: rect.y,
-    optimalW: rect.w,
-    optimalH: rect.h,
-    placed: true,
-    machineVersion: 1,
-    machineVersionRoman: 'I',
-    hasLevels: false,
-    itemId: null,
-    rawItemName: null,
-    status: 'producing',
-    requiredEnvironment: null,
-    thermalMode: mode,
-    optimalThermalMode: mode,
-    turnJobs: [],
-    cycleTimeSeconds: null,
-    yieldAmount: 0,
-    materials: [],
-    operatorTasks: [],
-    reason: `Emits ${mode} zone (9×9)`,
-    profitKind: 'utility',
-    coinsPerHour: null,
-  });
+  ): MapFacilityNode => {
+    const thermalAbility =
+      CLIMATE_BUILDING_ABILITY_MAP.find((m) => m.building === building)?.ability ?? null;
+    return {
+      id: `${clusterId}_emitter_${uid}`,
+      clusterId,
+      kind: 'thermal',
+      facility: building,
+      category: 'Environment',
+      x: rect.x,
+      y: rect.y,
+      w: rect.w,
+      h: rect.h,
+      optimalX: rect.x,
+      optimalY: rect.y,
+      optimalW: rect.w,
+      optimalH: rect.h,
+      placed: true,
+      machineVersion: 1,
+      machineVersionRoman: 'I',
+      hasLevels: false,
+      itemId: null,
+      rawItemName: null,
+      status: 'producing',
+      requiredEnvironment: null,
+      thermalMode: mode,
+      optimalThermalMode: mode,
+      turnJobs: [],
+      cycleTimeSeconds: null,
+      yieldAmount: 0,
+      materials: [],
+      operatorTasks: thermalAbility
+        ? [
+            {
+              ability: thermalAbility,
+              minLevel: 1,
+              recommendedLevel: 1,
+              personalityName: null,
+              personalityLetter: null,
+              personalityApplied: false,
+              speedMultiplier: 1,
+              jobs: [],
+            },
+          ]
+        : [],
+      reason: `Emits ${mode} zone (9×9)`,
+      profitKind: 'utility',
+      coinsPerHour: null,
+    };
+  };
 
   const makeFacilityNode = (paramsNode: {
     clusterId: string;

@@ -6,7 +6,7 @@ import type { LanguageCode } from '../i18n/translations';
  * URL da publicação para comentários de erros, bugs e feedback.
  * Basta substituir por sua URL completa (ex: 'https://...') quando estiver pronta.
  */
-export const FEEDBACK_POST_URL = '';
+export const FEEDBACK_POST_URL = 'https://x.com/SplashDreamms/status/2132234298715701603';
 
 const FEEDBACK_COPY: Record<
   LanguageCode,
