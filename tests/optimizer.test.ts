@@ -1385,6 +1385,56 @@ async function runTests(): Promise<void> {
       machineSummary25.rows.some((r) => (r.profitUntilGoal ?? 0) > 0),
       '24h machine rows at Lv 25 should compute positive 24h coin profit',
     );
+
+    // Profit mode should allocate idle Woodworking Benches & Chimney Kilns sequentially across unlocked stages
+    const wbSteps15 = profitRes15.plan.coin_items.filter(
+      (s) => s.facility === 'Woodworking Bench' && s.status === 'producing',
+    );
+    const ckSteps15 = profitRes15.plan.coin_items.filter(
+      (s) => s.facility === 'Chimney Kiln' && s.status === 'producing',
+    );
+    assert.deepEqual(
+      wbSteps15.map((s) => [s.item_name, s.facility_count]),
+      [
+        ['rough_lumber', 1],
+        ['standard_planks', 1],
+        ['laminated_beams', 1],
+      ],
+      'Lv 15 profit mode should dedicate 1 Woodworking Bench to each unlocked wood stage',
+    );
+    assert.deepEqual(
+      ckSteps15.map((s) => [s.item_name, s.facility_count]),
+      [
+        ['coarse_sifted_ore', 1],
+        ['sintered_ore_brick', 1],
+        ['refined_ore', 1],
+      ],
+      'Lv 15 profit mode should dedicate 1 Chimney Kiln to each unlocked stone stage',
+    );
+
+    const wbRows25 = machineSummary25.rows.filter(
+      (r) => r.facility === 'Woodworking Bench' && !r.isInactive,
+    );
+    const ckRows25 = machineSummary25.rows.filter(
+      (r) => r.facility === 'Chimney Kiln' && !r.isInactive,
+    );
+    assert.equal(wbRows25.length, 5, 'Lv 25 profit mode should refine all 5 wood stages');
+    assert.equal(ckRows25.length, 5, 'Lv 25 profit mode should refine all 5 stone stages');
+    assert.equal(
+      machineSummary25.rows.some(
+        (r) => (r.facility === 'Woodworking Bench' || r.facility === 'Chimney Kiln') && r.isInactive,
+      ),
+      false,
+      'Neither Woodworking Bench nor Chimney Kiln should be inactive in Lv 25 profit mode',
+    );
+    assert.ok(
+      wbRows25.every((r) => r.profitKind === 'evolution' && r.unitsPerHour > 0),
+      'All Woodworking Bench rows at Lv 25 should be tagged as evolution with positive rate',
+    );
+    assert.ok(
+      machineSummary25.activeMachineUnits <= machineSummary25.totalOwnedMachineUnits,
+      'Active machine units must never exceed owned machine units',
+    );
   });
 
   let passed = 0;
